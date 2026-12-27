@@ -287,6 +287,9 @@ ul { padding: 0; list-style: none; }
    2. SABORES — vitrine em cards (cardápio)
    ========================================================================== */
 .sabores {
+  --colgap: 22px;
+  --cardw: calc((100vw - 2 * var(--pad) - 3 * var(--colgap)) / 4);
+  --pop: calc(var(--cardw) * 0.18);
   padding: 124px 0 128px;
   background: var(--ink);
   color: var(--bg);
@@ -349,44 +352,53 @@ html.js .sabores__panel.is-active { display: block; }
 .sabores__panel[data-spanel="potes"] { --field: var(--berry); }
 .sabores__panel[data-spanel="picoles"] { --field: #DFA0B6; }
 
+/* o card é uma placa colorida; o recorte do produto sobe acima dela e
+   descansa na borda de baixo, sobre a base clara com o nome do sabor */
 .sabores__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 22px);
+  column-gap: var(--colgap);
+  row-gap: calc(var(--pop) + 22px);
+  padding-top: calc(var(--pop) + 8px);
   align-items: stretch;
 }
-.sabores__grid--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .sabor-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   background: var(--paper);
   color: var(--ink);
   border-radius: 24px;
-  overflow: hidden;
 }
 .sabor-card__media {
-  flex: none;
-  aspect-ratio: 1 / 1;
-  padding: 12px;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1 / 0.76;
   background: var(--field, var(--accent));
+  border-radius: 24px;
 }
 .sabor-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 15px;
-  transition: transform .6s var(--ease);
+  position: absolute;
+  left: 50%;
+  bottom: -1%;
+  height: 124%;
+  width: auto;
+  max-width: 118%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: transform .5s var(--ease);
 }
-.sabor-card:hover .sabor-card__img { transform: scale(1.035); }
 .sabor-card__body {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 18px 14px 22px;
+  gap: 4px;
+  padding: 15px 14px 18px;
   text-align: center;
 }
 .sabor-card__kind {
@@ -394,7 +406,8 @@ html.js .sabores__panel.is-active { display: block; }
   color: var(--soft);
 }
 .sabor-card__name {
-  font: 600 var(--fs-body)/1.25 var(--sans);
+  margin-bottom: 10px;
+  font: 600 var(--fs-body)/1.22 var(--sans);
   letter-spacing: -0.01em;
   color: var(--ink);
   text-wrap: balance;
@@ -420,9 +433,9 @@ html.js .sabores__panel.is-active { display: block; }
 .sabor-card__add:active { transform: translateY(1px); }
 .sabor-card__add[aria-pressed="true"] { background: var(--berry); color: var(--on-berry); }
 .sabor-card__add[aria-pressed="true"]:hover { background: #8A2C4F; }
-.sabor-card__add .on { display: none; }
-.sabor-card__add[aria-pressed="true"] .on { display: inline; }
-.sabor-card__add[aria-pressed="true"] .off { display: none; }
+.sabor-card__add-on { display: none; }
+.sabor-card__add[aria-pressed="true"] .sabor-card__add-on { display: inline; }
+.sabor-card__add[aria-pressed="true"] .sabor-card__add-off { display: none; }
 
 .sabores__more {
   margin-top: 30px;
@@ -921,25 +934,9 @@ a.crow__in:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 /* ==========================================================================
    RESPONSIVO
    ========================================================================== */
-@media (min-width: 1000px) {
-  .sabor-card--wide { flex-direction: row; align-items: stretch; }
-  .sabor-card--wide .sabor-card__media { flex: 0 0 42%; align-self: flex-start; }
-  .sabor-card--wide .sabor-card__body { align-items: flex-start; justify-content: center; gap: 8px; padding: 28px 30px; text-align: left; }
-  .sabor-card--wide .sabor-card__name { max-width: 22ch; font-size: var(--fs-lead); }
-}
-
 @media (max-width: 999px) {
+  .sabores { --colgap: 16px; --cardw: calc((100vw - 2 * var(--pad) - var(--colgap)) / 2); }
   .sabores__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sabor-card { flex-direction: row; align-items: stretch; }
-  .sabor-card__media { flex: 0 0 46%; align-self: flex-start; }
-  .sabor-card__body {
-    align-items: flex-start;
-    justify-content: center;
-    gap: 5px;
-    padding: 14px 16px;
-    text-align: left;
-  }
-  .sabor-card__add { margin-top: 8px; }
 }
 
 @media (max-width: 900px) {
@@ -992,20 +989,18 @@ a.crow__in:hover { text-decoration: underline; text-decoration-thickness: 2px; t
   .hero__acts .btn { width: 100%; min-height: 56px; }
   .hero__tel { align-self: flex-start; }
 
-  .sabores { padding: 72px 0 80px; }
+  .sabores { --colgap: 10px; padding: 72px 0 80px; }
   .sabores__tabs { margin-top: 30px; gap: 4px 22px; }
   .sabores__panel { margin-top: 26px; }
-  .sabores__grid { gap: 10px; }
-  .sabor-card { flex-direction: column; border-radius: 18px; }
-  .sabor-card__media { flex: none; padding: 8px; }
-  .sabor-card__img { border-radius: 11px; }
+  .sabores__grid { row-gap: calc(var(--pop) + 16px); padding-top: calc(var(--pop) + 4px); }
+  .sabor-card { border-radius: 18px; }
+  .sabor-card__media { border-radius: 18px; }
   .sabor-card__body {
-    align-items: center;
-    gap: 4px;
-    padding: 12px 10px 14px;
-    text-align: center;
+    gap: 3px;
+    padding: 11px 10px 13px;
   }
-  .sabor-card__add { margin-top: auto; min-height: 38px; padding: 0 12px; }
+  .sabor-card__name { margin-bottom: 8px; font-size: var(--fs-btn); }
+  .sabor-card__add { min-height: 38px; padding: 0 12px; }
   .sabores__more { margin-top: 24px; }
   .sabores__fine { margin-top: 20px; }
 

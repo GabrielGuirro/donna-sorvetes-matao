@@ -9,7 +9,7 @@ O site é uma página estática (HTML, CSS e JavaScript sem dependências), feit
 ## O que tem na página
 
 - **Hero** com o nome DONNA como monumento e a foto do freezer da Donna no lugar do "O".
-- **Sabores** em cards: 14 cards de produto no estilo de cardápio digital (bloco colorido com a foto, nome do sabor em destaque), divididos em três abas: Ituzinhos (8 sabores com foto), Potes (4) e Picolés e Totale (2 cards largos). Cada card de Ituzinho tem o botão "+ Minha lista", que marca o sabor direto na lista logo abaixo. Abaixo dos cards de cada aba ficam os demais sabores já divulgados pela Donna.
+- **Sabores** em cards no estilo cardápio digital: placa colorida arredondada com o **recorte do produto saindo por cima** (fundo transparente) e base clara com o tipo do produto e o sabor em negrito. Três abas: Ituzinhos (8 sabores), Potes (4) e Picolés e cones (picolé de chocolate, linha Totale, cascão e copo Donna). Cada card de Ituzinho tem o botão "+ Minha lista", que marca o sabor direto na lista logo abaixo. Abaixo dos cards de cada aba ficam os demais sabores já divulgados pela Donna.
 - **Sua lista de Ituzinhos** (coisa viva): 24 sabores em botões que montam uma lista para copiar e levar na conversa com a loja. A lista não é pedido, não reserva sabores e não tem valor.
 - **Sobre** com a foto do copo como capitular.
 - **Como comprar**: acordeão em quatro passos (monte a lista, confirme com a loja, retire em Matão, leve para casa).
@@ -21,6 +21,7 @@ O site é uma página estática (HTML, CSS e JavaScript sem dependências), feit
 - Preços, condições de entrega, atacado e disponibilidade diária de sabores **não foram confirmados** e por isso aparecem como "consulte a loja" / "confirme com a loja".
 - Endereço, telefone, horário e mapa usam informações públicas do Instagram local (`@donnasorvetesmatao`) e do Google Maps; confirme antes de publicar mudanças.
 - As fotos de produtos são do Instagram oficial `@donnasorvetesoficial` e estão creditadas no rodapé. Não há fotos próprias da loja de Matão neste projeto.
+- Os recortes dos cards (`assets/img/sabores/cut/`) foram feitos a partir dessas fotos oficiais: parte por remoção de fundo direta (picolé, Totale, açaí, cascão, copo) e parte por edição com IA de imagem para isolar embalagem/pote que só apareciam em fotos com vários produtos juntos (Ituzinhos e potes). A embalagem reproduz o design real das fotos, mas vale conferir antes de tratar como foto oficial.
 
 ## Estrutura
 
@@ -30,7 +31,7 @@ assets/css/estilo.css   tokens de cor e tipografia, layout, cards de sabores, an
 assets/js/app.js        abas de sabores, cards "Minha lista", acordeão, lista de Ituzinhos e reveals
 assets/fonts/           Gambarino 400 e General Sans 400/500/600 (woff2, auto-hospedadas)
 assets/img/             fotos de apoio (hero, passos, sobre) e og-image.jpg
-assets/img/sabores/     14 fotos quadradas dos cards, recortadas das fotos oficiais da Donna
+assets/img/sabores/cut/  16 recortes com fundo transparente (WebP) usados nos cards
 assets/favicon.svg      ícone
 _headers                cabeçalhos de segurança e cache (Cloudflare Pages)
 robots.txt, sitemap.xml
