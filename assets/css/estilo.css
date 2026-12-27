@@ -607,6 +607,11 @@ ul { padding: 0; list-style: none; }
   line-height: 1.45;
   color: var(--soft);
 }
+.fact dd a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .about__text { grid-column: 3 / 13; }
 .about__p {
   font: 400 var(--fs-title)/1.2 var(--serif);
