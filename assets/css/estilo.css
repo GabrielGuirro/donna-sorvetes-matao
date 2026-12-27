@@ -366,18 +366,13 @@ ul, ol { padding: 0; list-style: none; }
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   column-gap: var(--cgap);
   row-gap: calc(var(--cardw) * 0.16 + 24px);
-  margin-top: 14px;
+  padding-top: calc(var(--cardw) * 0.16 + 12px);
   align-items: stretch;
 }
-/* rótulo de grupo ocupa a linha inteira dentro da mesma grade de cartões */
-.cards__label {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: baseline;
-  padding-top: 6px;
-  list-style: none;
-}
+/* subtítulo do grupo (Recheados, Sem recheio, Frutas / águas, Picolés, Outros):
+   fica sempre acima da grade, nunca dentro de uma célula */
 .cards__group {
+  margin-top: clamp(24px, 3vw, 38px);
   font: 600 var(--fs-lg)/1.2 var(--sans);
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -782,15 +777,6 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 @media (max-width: 720px) {
-  .cards {
-    --cols: 2;
-    --cgap: 10px;
-    --cardw: calc((min(100vw, var(--max)) - 2 * var(--pad) - var(--cgap)) / 2);
-    row-gap: calc(var(--cardw) * 0.09 + 12px);
-  }
-}
-
-@media (max-width: 720px) {
   .top__num { display: none; }
   .hero { padding-bottom: 22px; }
   .hero__art { padding-top: 14px; }
@@ -808,7 +794,14 @@ ul, ol { padding: 0; list-style: none; }
   .hero__acts { flex-direction: column; align-items: stretch; }
   .hero__acts .btn { width: 100%; }
 
-  .cards__label { padding-top: 2px; }
+  .cards {
+    --cols: 2;
+    --cgap: 10px;
+    --cardw: calc((min(100vw, var(--max)) - 2 * var(--pad) - var(--cgap)) / 2);
+    row-gap: calc(var(--cardw) * 0.09 + 12px);
+    padding-top: calc(var(--cardw) * 0.09 + 10px);
+  }
+  .cards__group { margin-top: 26px; }
   .card { border-radius: 20px; }
   .card__stage { border-radius: 20px; aspect-ratio: 1 / 0.54; }
   .card__price { left: 8px; top: 8px; min-height: 26px; padding: 0 8px; font-size: var(--fs-xs); }
