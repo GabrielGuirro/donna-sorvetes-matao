@@ -357,7 +357,7 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--soft);
 }
 
-/* ---------- cartões de sabor (só os Ituzinhos) ---------- */
+/* ---------- cartões de sabor: todos os Ituzinhos e Picolés ---------- */
 .cards {
   --cols: 4;
   --cgap: var(--gap);
@@ -366,9 +366,27 @@ ul, ol { padding: 0; list-style: none; }
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   column-gap: var(--cgap);
   row-gap: calc(var(--cardw) * 0.16 + 24px);
-  padding-top: calc(var(--cardw) * 0.16 + 8px);
-  margin-top: 10px;
+  margin-top: 14px;
   align-items: stretch;
+}
+/* rótulo de grupo ocupa a linha inteira dentro da mesma grade de cartões */
+.cards__label {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  padding-top: 6px;
+  list-style: none;
+}
+.cards__group {
+  font: 600 var(--fs-lg)/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.cards__group span {
+  margin-left: 6px;
+  font: 500 var(--fs-sm)/1.2 var(--sans);
+  letter-spacing: 0;
+  color: var(--soft);
 }
 .card {
   position: relative;
@@ -434,6 +452,7 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--soft);
   text-wrap: balance;
 }
+.card--plain .card__desc { margin-bottom: 0; }
 .chip-add {
   -webkit-appearance: none;
   appearance: none;
@@ -486,60 +505,21 @@ ul, ol { padding: 0; list-style: none; }
 .shelf strong { font-weight: 600; }
 .shelf span { color: var(--soft); }
 
-.sabores {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  column-gap: clamp(24px, 3vw, 48px);
-  margin-top: var(--gap);
-}
-.sabores__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(8, auto);
-  grid-auto-flow: column;
-  column-gap: 28px;
-  margin-top: 8px;
-}
-.sabores__list li { padding: 6px 0; }
-.sabores__text {
-  margin-top: 8px;
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  color: var(--ink);
-}
-.sabores__col .panel__h--gap { margin-top: 22px; }
-
-/* picolés e potes: palco + painel */
-.split,
+/* potes: palco + painel de preços */
 .potes__top {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--gap);
   align-items: stretch;
   margin-top: 20px;
+  padding-top: 30px;
 }
-.split { padding-top: 26px; }
-.potes__top { padding-top: 30px; }
-
-.split .stage,
 .potes__top .stage { height: 100%; min-height: 320px; }
-
-.stage--pic { background: var(--pink); }
-.stage--pic .s-totale { left: 50%; height: 104%; z-index: 2; }
 
 .stage--berry { background: var(--berry); }
 .stage--potes .s-flocos { left: 25%; width: 52%; height: auto; bottom: -2%; z-index: 2; }
 .stage--potes .s-zero { left: 75%; width: 52%; height: auto; bottom: -2%; z-index: 2; }
 .stage--potes .s-acai { left: 50%; height: 102%; z-index: 1; }
-
-.picol {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(6, auto);
-  grid-auto-flow: column;
-  column-gap: 28px;
-  margin-top: 8px;
-}
 
 .rows li {
   display: flex;
@@ -592,47 +572,13 @@ ul, ol { padding: 0; list-style: none; }
 }
 .builder__grid {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  column-gap: clamp(20px, 3vw, 44px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 4vw, 64px);
   row-gap: 28px;
-  align-items: start;
-  margin-top: 30px;
+  align-items: center;
+  margin-top: 26px;
 }
-.pick__h {
-  margin-bottom: 10px;
-  font: 600 var(--fs-sm)/1.3 var(--sans);
-  color: var(--soft);
-}
-.chips {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.chips + .pick__h { margin-top: 22px; }
-.chip {
-  -webkit-appearance: none;
-  appearance: none;
-  min-height: 46px;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--tint);
-  color: var(--ink);
-  font: 500 var(--fs-sm)/1.25 var(--sans);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color .2s ease, color .2s ease, transform .2s var(--ease);
-}
-.chip:hover { background: var(--tint-hover); }
-.chip:active { transform: translateY(1px); }
-.chip[aria-pressed="true"] { background: var(--berry); color: var(--on-berry); font-weight: 600; }
-.chip[aria-pressed="true"]:hover { background: var(--berry-deep); }
-
-.builder__panel {
-  position: sticky;
-  top: 20px;
-  background: var(--band);
-}
+.builder__panel { background: var(--band); }
 .panel__count {
   margin-top: 12px;
   font: 600 var(--fs-md)/1.35 var(--sans);
@@ -813,57 +759,69 @@ ul, ol { padding: 0; list-style: none; }
   .hero__art { max-width: 560px; width: 100%; margin-inline: auto; }
 
   .menu__head { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .menu__head p { max-width: 54ch; text-align: left; }
+  .menu__head p { max-width: 54ch; margin-left: auto; }
 
-  .cards { --cols: 2; }
-
-  .sabores { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
-  .split,
   .potes__top { grid-template-columns: minmax(0, 1fr); }
-  .split .stage,
   .potes__top .stage { min-height: 0; aspect-ratio: 1 / 0.82; height: auto; }
-  .stage--pic .s-totale { height: 104%; }
 
   .builder__grid { grid-template-columns: minmax(0, 1fr); }
-  .builder__panel { position: static; max-width: 520px; }
+  .builder__panel { max-width: 560px; }
 
   .loja__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* tablet: 3 cartões por linha */
+@media (max-width: 999px) {
+  .cards {
+    --cols: 3;
+    --cgap: 16px;
+    --cardw: calc((min(100vw, var(--max)) - 2 * var(--pad) - (var(--cols) - 1) * var(--cgap)) / var(--cols));
+    row-gap: calc(var(--cardw) * 0.16 + 20px);
+  }
+  .cards__group { font-size: var(--fs-md); }
+}
+
+@media (max-width: 720px) {
+  .cards {
+    --cols: 2;
+    --cgap: 10px;
+    --cardw: calc((min(100vw, var(--max)) - 2 * var(--pad) - var(--cgap)) / 2);
+    row-gap: calc(var(--cardw) * 0.09 + 12px);
+  }
+}
+
 @media (max-width: 720px) {
   .top__num { display: none; }
-  .hero { padding-bottom: 28px; }
-  .menu { padding-top: 38px; padding-bottom: 40px; }
-  .group { margin-top: 36px; }
-  .builder { padding-top: 40px; padding-bottom: 44px; }
+  .hero { padding-bottom: 22px; }
+  .hero__art { padding-top: 14px; }
+  .stage--hero { aspect-ratio: 1 / 0.74; }
+  .menu { padding-top: 32px; padding-bottom: 32px; }
+  .group { margin-top: 30px; }
+  .builder { padding-top: 36px; padding-bottom: 38px; }
+  .builder__panel { padding: 22px 20px 20px; }
+  .panel__list { min-height: 4.4em; }
   .loja { padding-top: 40px; padding-bottom: 44px; }
   .shelf li { padding: 4px 0; line-height: 1.4; }
   .rows li { padding: 8px 0; }
-  .split .stage,
-  .potes__top .stage { aspect-ratio: 1 / 0.7; }
-  .hero__facts { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 28px; }
+  .potes__top .stage { aspect-ratio: 1 / 0.6; }
+  .hero__facts { grid-template-columns: minmax(0, 1fr); gap: 7px; margin-top: 20px; }
   .hero__acts { flex-direction: column; align-items: stretch; }
   .hero__acts .btn { width: 100%; }
 
-  .cards { row-gap: calc(var(--cardw) * 0.16 + 18px); padding-top: calc(var(--cardw) * 0.16 + 4px); }
-  .card__stage { border-radius: 20px; }
+  .cards__label { padding-top: 2px; }
   .card { border-radius: 20px; }
+  .card__stage { border-radius: 20px; aspect-ratio: 1 / 0.54; }
   .card__price { left: 8px; top: 8px; min-height: 26px; padding: 0 8px; font-size: var(--fs-xs); }
   .card__img { height: 118%; max-width: 112%; }
-  .card__body { padding: 11px 9px 12px; gap: 3px; }
+  .card__body { padding: 10px 8px 11px; gap: 4px; }
   .card__name { font-size: var(--fs-sm); }
-  .card__desc { margin-bottom: 8px; }
-  .chip-add { min-height: 38px; padding: 0 12px; }
-
-  .sabores__list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
-  .picol { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .card__desc { display: none; }
+  .chip-add { min-height: 36px; padding: 0 10px; }
+  .loja__note { display: none; }
 
   .combos { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 20px 18px; }
   .combos__col + .combos__col { margin-top: 14px; }
-  .combos li { padding: 4px 0; }
-
-  .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-  .chip { min-height: 44px; padding: 7px 9px; }
+  .combos li { padding: 4px 0; line-height: 1.38; }
 
   .loja__facts { grid-template-columns: minmax(0, 1fr); }
   .loja__acts { flex-direction: column; align-items: stretch; }
@@ -873,9 +831,8 @@ ul, ol { padding: 0; list-style: none; }
   .foot__meta p { flex: none; }
   .foot__meta p:last-child { text-align: left; }
   .jump { margin-top: 18px; }
-  .chips + .pick__h { margin-top: 16px; }
   .combos__col + .combos__col { margin-top: 10px; }
-  .combos li { padding: 3px 0; }
+  .combos li { padding: 2px 0; }
 }
 
 @media (max-width: 420px) {
@@ -885,17 +842,8 @@ ul, ol { padding: 0; list-style: none; }
 /* ==========================================================================
    9. FALLBACK SEM JAVASCRIPT E UTILITÁRIOS
    ========================================================================== */
-.no-js .chips,
 .no-js .chip-add,
 .no-js .acts { display: none; }
-.pick__noscript {
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: var(--band);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--ink);
-}
 
 .copy-buf {
   position: fixed;

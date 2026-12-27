@@ -101,62 +101,53 @@
         </header>
         <nav class="jump" aria-label="Ir para uma categoria">
           <a href="#ituzinhos">Ituzinhos</a>
-          <a href="#picoles">Picolés</a>
+          <a href="#picoles">Picolés e outros</a>
           <a href="#potes">Potes e açaí</a>
           <a href="#lista">Sua lista</a>
         </nav>
 
-        <!-- 2.1 ITUZINHOS -->
+        <!-- 2.1 ITUZINHOS: todos os 27 sabores em cartões -->
         <section class="group" id="ituzinhos" aria-labelledby="ituzinhos-title">
           <header class="group__head">
             <h3 class="group__title" id="ituzinhos-title">Ituzinhos</h3>
             <p class="group__price"><strong>R$ 2,75</strong> cada</p>
           </header>
-          <p class="group__lead">Picolés de 66 g em 27 sabores: recheados, sem recheio e de frutas. Oito aparecem com foto; a lista completa está logo abaixo. Toque em “+ Minha lista” para anotar os que você quer provar.</p>
-
+          <p class="group__lead">Picolés de 66 g em 27 sabores, todos em cartão. Onde não há foto oficial, o cartão usa a imagem padrão. Toque em “+ Minha lista” para anotar os que você quer provar.</p>
           <ul class="cards" role="list">
+            <li class="cards__label" role="presentation">
+              <h4 class="cards__group">Recheados <span>15 sabores</span></h4>
+            </li>
             <li class="card reveal">
               <div class="card__stage">
                 <span class="card__price">R$ 2,75</span>
-                <img class="card__img" src="assets/img/sabores/cut/ituzinho-acai-leite-condensado.webp" width="716" height="713" alt="Embalagem do Ituzinho de açaí com leite condensado da Donna" loading="lazy" decoding="async">
+                <img class="card__img" src="assets/img/sabores/cut/ituzinho-acai-leite-condensado.webp" width="716" height="713" alt="Embalagem do Ituzinho de açaí com recheio de leite condensado da Donna" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
                 <h4 class="card__name">Açaí</h4>
                 <p class="card__desc">Açaí com recheio de leite condensado</p>
-                <button class="chip-add" type="button" data-add-sabor="açaí" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Açaí à minha lista</span></button>
+                <button class="chip-add" type="button" data-add-sabor="açaí" data-rotulo="Açaí" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Açaí à minha lista</span></button>
               </div>
             </li>
             <li class="card reveal">
               <div class="card__stage">
                 <span class="card__price">R$ 2,75</span>
-                <img class="card__img" src="assets/img/sabores/cut/ituzinho-iogurte-frutas-vermelhas.webp" width="716" height="676" alt="Embalagem do Ituzinho de iogurte com frutas vermelhas da Donna" loading="lazy" decoding="async">
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de abacaxi suíço (foto oficial em breve)" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
-                <h4 class="card__name">Iogurte</h4>
-                <p class="card__desc">Iogurte com recheio de frutas vermelhas</p>
-                <button class="chip-add" type="button" data-add-sabor="iogurte" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Iogurte à minha lista</span></button>
+                <h4 class="card__name">Abacaxi suíço</h4>
+                <p class="card__desc">Abacaxi ao leite com calda de abacaxi</p>
+                <button class="chip-add" type="button" data-add-sabor="abacaxi suíço" data-rotulo="Abacaxi suíço" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Abacaxi suíço à minha lista</span></button>
               </div>
             </li>
             <li class="card reveal">
               <div class="card__stage">
                 <span class="card__price">R$ 2,75</span>
-                <img class="card__img" src="assets/img/sabores/cut/ituzinho-churros.webp" width="711" height="716" alt="Embalagem do Ituzinho de churros da Donna" loading="lazy" decoding="async">
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de chocotella (foto oficial em breve)" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
-                <h4 class="card__name">Churros</h4>
-                <p class="card__desc">Com recheio de doce de leite</p>
-                <button class="chip-add" type="button" data-add-sabor="churros" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Churros à minha lista</span></button>
-              </div>
-            </li>
-            <li class="card reveal">
-              <div class="card__stage">
-                <span class="card__price">R$ 2,75</span>
-                <img class="card__img" src="assets/img/sabores/cut/ituzinho-sensacao.webp" width="716" height="711" alt="Embalagem do Ituzinho de sensação da Donna" loading="lazy" decoding="async">
-              </div>
-              <div class="card__body">
-                <h4 class="card__name">Sensação</h4>
-                <p class="card__desc">Chocolate com recheio de morango</p>
-                <button class="chip-add" type="button" data-add-sabor="sensação" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Sensação à minha lista</span></button>
+                <h4 class="card__name">Chocotella</h4>
+                <p class="card__desc">Chocolate com recheio de creme de avelã</p>
+                <button class="chip-add" type="button" data-add-sabor="chocotella" data-rotulo="Chocotella" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Chocotella à minha lista</span></button>
               </div>
             </li>
             <li class="card reveal">
@@ -167,18 +158,142 @@
               <div class="card__body">
                 <h4 class="card__name">Chocolate branco</h4>
                 <p class="card__desc">Chocolate branco com recheio de chocolate</p>
-                <button class="chip-add" type="button" data-add-sabor="chocolate branco" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Chocolate branco à minha lista</span></button>
+                <button class="chip-add" type="button" data-add-sabor="chocolate branco" data-rotulo="Chocolate branco" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Chocolate branco à minha lista</span></button>
               </div>
             </li>
             <li class="card reveal">
               <div class="card__stage">
                 <span class="card__price">R$ 2,75</span>
-                <img class="card__img" src="assets/img/sabores/cut/ituzinho-leite-condensado.webp" width="716" height="713" alt="Embalagem do Ituzinho de leite condensado da Donna" loading="lazy" decoding="async">
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de chocolate trufado (foto oficial em breve)" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
-                <h4 class="card__name">Leite condensado</h4>
+                <h4 class="card__name">Chocolate trufado</h4>
+                <p class="card__desc">Chocolate com recheio de chocolate</p>
+                <button class="chip-add" type="button" data-add-sabor="chocolate trufado" data-rotulo="Chocolate trufado" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Chocolate trufado à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/ituzinho-churros.webp" width="711" height="716" alt="Embalagem do Ituzinho de churros da Donna" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Churros</h4>
+                <p class="card__desc">Com recheio de doce de leite</p>
+                <button class="chip-add" type="button" data-add-sabor="churros" data-rotulo="Churros" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Churros à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de embalo (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Embalo</h4>
+                <p class="card__desc">Creme com recheio de maracujá</p>
+                <button class="chip-add" type="button" data-add-sabor="embalo" data-rotulo="Embalo" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Embalo à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/ituzinho-iogurte-frutas-vermelhas.webp" width="716" height="676" alt="Embalagem do Ituzinho de iogurte com recheio de frutas vermelhas da Donna" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Iogurte</h4>
+                <p class="card__desc">Iogurte com recheio de frutas vermelhas</p>
+                <button class="chip-add" type="button" data-add-sabor="iogurte" data-rotulo="Iogurte" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Iogurte à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de leite ninho trufado (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Leite Ninho trufado</h4>
+                <p class="card__desc">Leite Ninho com recheio de chocolate</p>
+                <button class="chip-add" type="button" data-add-sabor="leite ninho trufado" data-rotulo="Leite Ninho trufado" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Leite Ninho trufado à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de limão suíço (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Limão suíço</h4>
+                <p class="card__desc">Limão ao leite com recheio de limão</p>
+                <button class="chip-add" type="button" data-add-sabor="limão suíço" data-rotulo="Limão suíço" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Limão suíço à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de mini saia (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Mini saia</h4>
+                <p class="card__desc">Nata com recheio de morango</p>
+                <button class="chip-add" type="button" data-add-sabor="mini saia" data-rotulo="Mini saia" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Mini saia à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de morango moreno (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Morango moreno</h4>
+                <p class="card__desc">Morango com recheio de chocolate</p>
+                <button class="chip-add" type="button" data-add-sabor="morango moreno" data-rotulo="Morango moreno" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Morango moreno à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de pudim (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Pudim</h4>
+                <p class="card__desc">Pudim com recheio de caramelo</p>
+                <button class="chip-add" type="button" data-add-sabor="pudim" data-rotulo="Pudim" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Pudim à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de romeu e julieta (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Romeu e Julieta</h4>
+                <p class="card__desc">Queijo com recheio de goiabada</p>
+                <button class="chip-add" type="button" data-add-sabor="romeu e julieta" data-rotulo="Romeu e Julieta" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Romeu e Julieta à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/ituzinho-sensacao.webp" width="716" height="711" alt="Embalagem do Ituzinho de sensação da Donna" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Sensação</h4>
+                <p class="card__desc">Chocolate com recheio de morango</p>
+                <button class="chip-add" type="button" data-add-sabor="sensação" data-rotulo="Sensação" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Sensação à minha lista</span></button>
+              </div>
+            </li>
+            <li class="cards__label" role="presentation">
+              <h4 class="cards__group">Sem recheio <span>7 sabores</span></h4>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de coalhada (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Coalhada</h4>
                 <p class="card__desc">Sem recheio</p>
-                <button class="chip-add" type="button" data-add-sabor="leite condensado" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Leite condensado à minha lista</span></button>
+                <button class="chip-add" type="button" data-add-sabor="coalhada" data-rotulo="Coalhada" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Coalhada à minha lista</span></button>
               </div>
             </li>
             <li class="card reveal">
@@ -189,7 +304,40 @@
               <div class="card__body">
                 <h4 class="card__name">Coco branco</h4>
                 <p class="card__desc">Sem recheio</p>
-                <button class="chip-add" type="button" data-add-sabor="coco branco" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Coco branco à minha lista</span></button>
+                <button class="chip-add" type="button" data-add-sabor="coco branco" data-rotulo="Coco branco" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Coco branco à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de coco queimado (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Coco queimado</h4>
+                <p class="card__desc">Sem recheio</p>
+                <button class="chip-add" type="button" data-add-sabor="coco queimado" data-rotulo="Coco queimado" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Coco queimado à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de flocos (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Flocos</h4>
+                <p class="card__desc">Sem recheio</p>
+                <button class="chip-add" type="button" data-add-sabor="flocos" data-rotulo="Flocos" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Flocos à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/ituzinho-leite-condensado.webp" width="716" height="713" alt="Embalagem do Ituzinho de leite condensado da Donna" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Leite condensado</h4>
+                <p class="card__desc">Sem recheio</p>
+                <button class="chip-add" type="button" data-add-sabor="leite condensado" data-rotulo="Leite condensado" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Leite condensado à minha lista</span></button>
               </div>
             </li>
             <li class="card reveal">
@@ -200,76 +348,236 @@
               <div class="card__body">
                 <h4 class="card__name">Milho verde</h4>
                 <p class="card__desc">Sem recheio</p>
-                <button class="chip-add" type="button" data-add-sabor="milho verde" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Milho verde à minha lista</span></button>
+                <button class="chip-add" type="button" data-add-sabor="milho verde" data-rotulo="Milho verde" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Milho verde à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de mousse de maracujá (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Mousse de maracujá</h4>
+                <p class="card__desc">Sem recheio</p>
+                <button class="chip-add" type="button" data-add-sabor="mousse de maracujá" data-rotulo="Mousse de maracujá" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Mousse de maracujá à minha lista</span></button>
+              </div>
+            </li>
+            <li class="cards__label" role="presentation">
+              <h4 class="cards__group">Frutas / águas <span>5 sabores</span></h4>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de abacaxi (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Abacaxi</h4>
+                <p class="card__desc">Fruta, base água</p>
+                <button class="chip-add" type="button" data-add-sabor="abacaxi" data-rotulo="Abacaxi" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Abacaxi à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de groselha (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Groselha</h4>
+                <p class="card__desc">Fruta, base água</p>
+                <button class="chip-add" type="button" data-add-sabor="groselha" data-rotulo="Groselha" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Groselha à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de limão (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Limão</h4>
+                <p class="card__desc">Fruta, base água</p>
+                <button class="chip-add" type="button" data-add-sabor="limão" data-rotulo="Limão" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Limão à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de tamarindo (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Tamarindo</h4>
+                <p class="card__desc">Fruta, base água</p>
+                <button class="chip-add" type="button" data-add-sabor="tamarindo" data-rotulo="Tamarindo" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Tamarindo à minha lista</span></button>
+              </div>
+            </li>
+            <li class="card reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,75</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-ituzinho.webp" width="716" height="680" alt="Imagem padrão: Ituzinho de uva (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Uva</h4>
+                <p class="card__desc">Fruta, base água</p>
+                <button class="chip-add" type="button" data-add-sabor="uva" data-rotulo="Uva" aria-pressed="false"><span class="chip-add__off" aria-hidden="true">+ Minha lista</span><span class="chip-add__on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar Uva à minha lista</span></button>
               </div>
             </li>
           </ul>
-
-          <div class="panel sabores reveal">
-            <div class="sabores__col">
-              <h4 class="panel__h">Recheados <span class="count">15 sabores</span></h4>
-              <ul class="shelf sabores__list" role="list">
-                <li><strong>Açaí:</strong> <span>açaí com recheio de leite condensado</span></li>
-                <li><strong>Abacaxi suíço:</strong> <span>abacaxi ao leite com calda de abacaxi</span></li>
-                <li><strong>Chocotella:</strong> <span>chocolate com recheio de creme de avelã</span></li>
-                <li><strong>Chocolate branco:</strong> <span>chocolate branco com recheio de chocolate</span></li>
-                <li><strong>Chocolate trufado:</strong> <span>chocolate com recheio de chocolate</span></li>
-                <li><strong>Churros:</strong> <span>com recheio de doce de leite</span></li>
-                <li><strong>Embalo:</strong> <span>creme com recheio de maracujá</span></li>
-                <li><strong>Iogurte:</strong> <span>iogurte com recheio de frutas vermelhas</span></li>
-                <li><strong>Leite Ninho trufado:</strong> <span>leite Ninho com recheio de chocolate</span></li>
-                <li><strong>Limão suíço:</strong> <span>limão ao leite com recheio de limão</span></li>
-                <li><strong>Mini saia:</strong> <span>nata com recheio de morango</span></li>
-                <li><strong>Morango moreno:</strong> <span>morango com recheio de chocolate</span></li>
-                <li><strong>Pudim:</strong> <span>pudim com recheio de caramelo</span></li>
-                <li><strong>Romeu e Julieta:</strong> <span>queijo com recheio de goiabada</span></li>
-                <li><strong>Sensação:</strong> <span>chocolate com recheio de morango</span></li>
-              </ul>
-            </div>
-            <div class="sabores__col">
-              <h4 class="panel__h">Sem recheio <span class="count">7 sabores</span></h4>
-              <p class="sabores__text">Coalhada, coco branco, coco queimado, flocos, leite condensado, milho verde e mousse de maracujá.</p>
-              <h4 class="panel__h panel__h--gap">Frutas / águas <span class="count">5 sabores</span></h4>
-              <p class="sabores__text">Abacaxi, groselha, limão, tamarindo e uva.</p>
-              <h4 class="panel__h panel__h--gap">Premium <span class="count">R$ 4,00</span></h4>
-              <p class="sabores__text">Skimo e Dueto.</p>
-            </div>
-          </div>
         </section>
 
-        <!-- 2.2 PICOLÉS E OUTROS -->
+        <!-- 2.2 PICOLÉS E OUTROS: todos em cartões -->
         <section class="group" id="picoles" aria-labelledby="picoles-title">
           <header class="group__head">
             <h3 class="group__title" id="picoles-title">Picolés e outros</h3>
             <p class="group__price"><strong>R$ 2,20</strong> cada</p>
           </header>
-          <div class="split">
-            <div class="stage stage--pic">
-              <img class="stage__img s-totale" src="assets/img/sabores/cut/totale.webp" width="486" height="716" alt="Quatro picolés da linha Totale da Donna cortados, mostrando os recheios" loading="lazy" decoding="async">
-            </div>
-            <div class="panel reveal">
-              <h4 class="panel__h">Onze sabores de picolé</h4>
-              <ul class="shelf picol" role="list">
-                <li><strong>Mini saia:</strong> <span>nata com recheio de morango</span></li>
-                <li><strong>Morango recheado:</strong> <span>com recheio de leite condensado</span></li>
-                <li><strong>Doce de leite:</strong> <span>com recheio de doce de leite</span></li>
-                <li><strong>Açaí</strong></li>
-                <li><strong>Amendoim</strong></li>
-                <li><strong>Chocolate</strong></li>
-                <li><strong>Morango</strong></li>
-                <li><strong>Goiaba</strong></li>
-                <li><strong>Graviola</strong></li>
-                <li><strong>Maracujá</strong></li>
-                <li><strong>Pinta-língua</strong></li>
-              </ul>
-              <h4 class="panel__h panel__h--gap">Também na vitrine</h4>
-              <ul class="rows" role="list">
-                <li><strong>Totale Zero:</strong> <span>R$ 6,00</span></li>
-                <li><strong>Skimo:</strong> <span>R$ 4,00</span></li>
-                <li><strong>Dueto:</strong> <span>R$ 4,00</span></li>
-              </ul>
-            </div>
-          </div>
+          <p class="group__lead">Onze sabores de picolé a R$ 2,20 cada; onde não há foto oficial, o cartão usa a imagem padrão. Premium e zero açúcar têm preço próprio.</p>
+          <ul class="cards" role="list">
+            <li class="cards__label" role="presentation">
+              <h4 class="cards__group">Picolés <span>11 sabores</span></h4>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de mini saia (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Mini saia</h4>
+                <p class="card__desc">Nata com recheio de morango</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de morango recheado (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Morango recheado</h4>
+                <p class="card__desc">Com recheio de leite condensado</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de doce de leite (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Doce de leite</h4>
+                <p class="card__desc">Com recheio de doce de leite</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de açaí (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Açaí</h4>
+                <p class="card__desc">Sem recheio</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de amendoim (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Amendoim</h4>
+                <p class="card__desc">Sem recheio</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/picole-chocolate.webp" width="275" height="716" alt="Picolé de chocolate da Donna no palito" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Chocolate</h4>
+                <p class="card__desc">Sem recheio</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de morango (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Morango</h4>
+                <p class="card__desc">Sem recheio</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de goiaba (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Goiaba</h4>
+                <p class="card__desc">Sem recheio</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de graviola (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Graviola</h4>
+                <p class="card__desc">Sem recheio</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de maracujá (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Maracujá</h4>
+                <p class="card__desc">Sem recheio</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 2,20</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de pinta-língua (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Pinta-língua</h4>
+                <p class="card__desc">Sem recheio</p>
+              </div>
+            </li>
+            <li class="cards__label" role="presentation">
+              <h4 class="cards__group">Outros <span>premium e zero açúcar</span></h4>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 6,00</span>
+                <img class="card__img" src="assets/img/sabores/cut/totale.webp" width="486" height="716" alt="Picolés da linha Totale da Donna cortados, mostrando os recheios" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Totale Zero</h4>
+                <p class="card__desc">Picolé zero açúcar</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 4,00</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de skimo (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Skimo</h4>
+                <p class="card__desc">Linha premium</p>
+              </div>
+            </li>
+            <li class="card card--plain reveal">
+              <div class="card__stage">
+                <span class="card__price">R$ 4,00</span>
+                <img class="card__img" src="assets/img/sabores/cut/padrao-picole.webp" width="211" height="716" alt="Imagem padrão: Picolé de dueto (foto oficial em breve)" loading="lazy" decoding="async">
+              </div>
+              <div class="card__body">
+                <h4 class="card__name">Dueto</h4>
+                <p class="card__desc">Linha premium</p>
+              </div>
+            </li>
+          </ul>
         </section>
 
         <!-- 2.3 POTES E AÇAÍ -->
@@ -298,7 +606,7 @@
                 <li><strong>Açaí 2 L:</strong> <span>R$ 46,00</span></li>
                 <li><strong>Açaí 3 L:</strong> <span>R$ 65,00</span></li>
                 <li><strong>Açaí 5 L:</strong> <span>R$ 95,00</span></li>
-                <li><strong>Açaí 8,5 L</strong> <span class="is-soon">consulte</span></li>
+                <li><strong>Açaí 8,5 L:</strong> <span class="is-soon">consulte</span></li>
               </ul>
             </div>
           </div>
@@ -365,69 +673,27 @@
       </div>
     </section>
 
-    <!-- 3. SUA LISTA (coisa viva) -->
+    <!-- 3. SUA LISTA (coisa viva): montada pelos botões "+ Minha lista" dos cartões -->
     <section class="builder" id="lista" aria-labelledby="lista-title">
-      <div class="wrap">
+      <div class="wrap builder__grid">
         <header class="builder__head">
-          <h2 class="h2" id="lista-title">Monte sua lista de Ituzinhos</h2>
-          <p>Toque nos sabores para lembrar o que provar. A lista não é um pedido: serve para levar na ligação ou mostrar na loja. Depois é só copiar e enviar, ou ligar e ditar os nomes.</p>
+          <h2 class="h2" id="lista-title">Sua lista de Ituzinhos</h2>
+          <p>Cada cartão de Ituzinho tem o botão “+ Minha lista”. Os sabores que você marcar aparecem aqui, prontos para copiar e enviar ou para mostrar na loja. A lista não é um pedido: ela não reserva sabores e não tem valor.</p>
         </header>
 
-        <div class="builder__grid">
-          <div class="builder__pick" data-builder>
-            <h3 class="pick__h">Recheados</h3>
-            <div class="chips" role="group" aria-label="Ituzinhos recheados">
-              <button class="chip" type="button" aria-pressed="false" data-sabor="açaí">Açaí</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="abacaxi suíço">Abacaxi suíço</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="chocotella">Chocotella</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="chocolate branco">Chocolate branco</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="chocolate trufado">Chocolate trufado</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="churros">Churros</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="embalo">Embalo</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="iogurte">Iogurte</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="leite ninho trufado">Leite Ninho trufado</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="limão suíço">Limão suíço</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="mini saia">Mini saia</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="morango moreno">Morango moreno</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="pudim">Pudim</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="romeu e julieta">Romeu e Julieta</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="sensação">Sensação</button>
-            </div>
-            <h3 class="pick__h">Sem recheio</h3>
-            <div class="chips" role="group" aria-label="Ituzinhos sem recheio">
-              <button class="chip" type="button" aria-pressed="false" data-sabor="coalhada">Coalhada</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="coco branco">Coco branco</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="coco queimado">Coco queimado</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="flocos">Flocos</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="leite condensado">Leite condensado</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="milho verde">Milho verde</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="mousse de maracujá">Mousse de maracujá</button>
-            </div>
-            <h3 class="pick__h">Frutas / águas</h3>
-            <div class="chips" role="group" aria-label="Ituzinhos de frutas">
-              <button class="chip" type="button" aria-pressed="false" data-sabor="abacaxi">Abacaxi</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="groselha">Groselha</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="limão">Limão</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="tamarindo">Tamarindo</button>
-              <button class="chip" type="button" aria-pressed="false" data-sabor="uva">Uva</button>
-            </div>
-            <noscript><p class="pick__noscript">Com o JavaScript desativado a lista não é montada aqui. Anote os sabores e ligue para (16) 3382-9742.</p></noscript>
+        <aside class="panel builder__panel reveal" aria-labelledby="sua-lista">
+          <h3 class="panel__h" id="sua-lista">Sua lista</h3>
+          <p class="panel__count" data-count aria-live="polite">Nenhum sabor escolhido ainda.</p>
+          <p class="panel__list is-empty" data-list>Os sabores que você marcar nos cartões aparecem aqui, prontos para copiar ou mostrar no celular.</p>
+          <div class="acts">
+            <button class="btn btn--ink" type="button" data-copy disabled>Copiar lista</button>
+            <button class="btn btn--white" type="button" data-clear disabled>Limpar</button>
+            <a class="btn btn--berry acts__call" href="tel:+551633829742">Ligar para a loja</a>
           </div>
-
-          <aside class="panel builder__panel reveal" aria-labelledby="sua-lista">
-            <h3 class="panel__h" id="sua-lista">Sua lista</h3>
-            <p class="panel__count" data-count aria-live="polite">Nenhum sabor escolhido ainda.</p>
-            <p class="panel__list is-empty" data-list>Os sabores que você marcar aparecem aqui, prontos para copiar ou mostrar no celular.</p>
-            <div class="acts">
-              <button class="btn btn--ink" type="button" data-copy disabled>Copiar lista</button>
-              <button class="btn btn--white" type="button" data-clear disabled>Limpar</button>
-              <a class="btn btn--berry acts__call" href="tel:+551633829742">Ligar para a loja</a>
-            </div>
-            <p class="status" data-status role="status" aria-live="polite"></p>
-            <noscript><p class="panel__fine">Com o JavaScript desativado a lista não é montada aqui: anote os sabores e ligue para (16) 3382-9742.</p></noscript>
-            <p class="panel__fine">Confirme sabores, valores e disponibilidade com a loja antes de sair de casa.</p>
-          </aside>
-        </div>
+          <p class="status" data-status role="status" aria-live="polite"></p>
+          <noscript><p class="panel__fine">Com o JavaScript desativado a lista não é montada aqui: anote os sabores e ligue para (16) 3382-9742.</p></noscript>
+          <p class="panel__fine">Confirme sabores, valores e disponibilidade com a loja antes de sair de casa.</p>
+        </aside>
       </div>
     </section>
 
@@ -452,8 +718,7 @@
         <aside class="panel loja__note reveal" aria-labelledby="nota-title">
           <h3 class="panel__h" id="nota-title">Antes de sair de casa</h3>
           <ul class="shelf" role="list">
-            <li><strong>Sabores</strong><span>Os sabores variam por lote. Ligue e pergunte o que está no freezer hoje.</span></li>
-            <li><strong>Potes</strong><span>As combinações de 2 L, 3 L e 5 L também dependem do que está pronto no dia.</span></li>
+            <li><strong>Sabores e potes</strong><span>Os sabores e as combinações de 2 L, 3 L e 5 L variam por lote. Ligue e pergunte o que está pronto hoje.</span></li>
             <li><strong>Preços</strong><span>Ituzinho R$ 2,75, picolé R$ 2,20, potes de R$ 40 a R$ 95. O açaí de 8,5 L é sob consulta.</span></li>
             <li><strong>Retirada</strong><span>Combine pelo telefone e retire na Av. 15 de Novembro, 2337, no Bairro Alto.</span></li>
           </ul>

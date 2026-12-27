@@ -1,5 +1,5 @@
 /* Donna Sorvetes · Matão/SP — interações
-   Lista de Ituzinhos (chips + botões dos cards + copiar/limpar) e reveals por seção. */
+   Lista de Ituzinhos (botões "+ Minha lista" dos cartões + copiar/limpar) e reveals por seção. */
 (function () {
   'use strict';
 
@@ -11,8 +11,6 @@
   /* ======================================================================
      1. LISTA DE ITUZINHOS
      ====================================================================== */
-  var builder = document.querySelector('[data-builder]');
-  var chips = builder ? toArray(builder.querySelectorAll('.chip')) : [];
   var addBtns = toArray(document.querySelectorAll('[data-add-sabor]'));
   var countEl = document.querySelector('[data-count]');
   var listEl = document.querySelector('[data-list]');
@@ -20,35 +18,17 @@
   var copyBtn = document.querySelector('[data-copy]');
   var clearBtn = document.querySelector('[data-clear]');
   var EMPTY_COUNT = 'Nenhum sabor escolhido ainda.';
-  var EMPTY_LIST = 'Os sabores que você marcar aparecem aqui, prontos para copiar ou mostrar no celular.';
+  var EMPTY_LIST = 'Os sabores que você marcar nos cartões aparecem aqui, prontos para copiar ou mostrar no celular.';
 
-  var chipKey = function (chip) {
-    return (chip.getAttribute('data-sabor') || chip.textContent).trim().toLowerCase();
-  };
-  var chipLabel = function (chip) {
-    return chip.textContent.replace(/\s+/g, ' ').trim();
-  };
-  var findChip = function (key) {
-    var k = String(key || '').trim().toLowerCase();
-    for (var i = 0; i < chips.length; i++) {
-      if (chipKey(chips[i]) === k) return chips[i];
-    }
-    return null;
+  var isOn = function (btn) { return btn.getAttribute('aria-pressed') === 'true'; };
+  var labelOf = function (btn) {
+    return (btn.getAttribute('data-rotulo') || btn.getAttribute('data-add-sabor') || '').trim();
   };
   var chosen = function () {
-    return chips
-      .filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })
-      .map(chipLabel);
+    return addBtns.filter(isOn).map(labelOf);
   };
   var setStatus = function (msg) {
     if (statusEl) statusEl.textContent = msg;
-  };
-  var syncAddButtons = function () {
-    addBtns.forEach(function (btn) {
-      var chip = findChip(btn.getAttribute('data-add-sabor'));
-      var on = !!chip && chip.getAttribute('aria-pressed') === 'true';
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
   };
   var sync = function (keepStatus) {
     var items = chosen();
@@ -65,7 +45,6 @@
     if (copyBtn) copyBtn.disabled = n === 0;
     if (clearBtn) clearBtn.disabled = n === 0;
     if (!keepStatus) setStatus('');
-    syncAddButtons();
   };
 
   var legacyCopy = function (text) {
@@ -86,20 +65,9 @@
     }
   };
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var on = chip.getAttribute('aria-pressed') === 'true';
-      chip.setAttribute('aria-pressed', on ? 'false' : 'true');
-      sync(false);
-    });
-  });
-
   addBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var chip = findChip(btn.getAttribute('data-add-sabor'));
-      if (!chip) return;
-      var on = chip.getAttribute('aria-pressed') !== 'true';
-      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', isOn(btn) ? 'false' : 'true');
       sync(false);
     });
   });
@@ -136,7 +104,7 @@
 
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      addBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
       sync(true);
       setStatus('Lista limpa.');
     });
