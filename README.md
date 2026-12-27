@@ -9,8 +9,7 @@ O site é uma página estática (HTML, CSS e JavaScript sem dependências), feit
 ## O que tem na página
 
 - **Hero** com o nome DONNA como monumento e a foto do freezer da Donna no lugar do "O".
-- **Destaques** em abas: Ituzinhos, Potes e Picolés, cada uma com foto, texto e atalhos próprios.
-- **Cardápio** ("O que tem na loja"): lista de referência de sabores e formatos já divulgados pela Donna, sem preços.
+- **Sabores** em cards: 14 cards de produto no estilo de cardápio digital (bloco colorido com a foto, nome do sabor em destaque), divididos em três abas: Ituzinhos (8 sabores com foto), Potes (4) e Picolés e Totale (2 cards largos). Cada card de Ituzinho tem o botão "+ Minha lista", que marca o sabor direto na lista logo abaixo. Abaixo dos cards de cada aba ficam os demais sabores já divulgados pela Donna.
 - **Sua lista de Ituzinhos** (coisa viva): 24 sabores em botões que montam uma lista para copiar e levar na conversa com a loja. A lista não é pedido, não reserva sabores e não tem valor.
 - **Sobre** com a foto do copo como capitular.
 - **Como comprar**: acordeão em quatro passos (monte a lista, confirme com a loja, retire em Matão, leve para casa).
@@ -27,10 +26,11 @@ O site é uma página estática (HTML, CSS e JavaScript sem dependências), feit
 
 ```
 index.html              página única, com metadados, Open Graph e JSON-LD (IceCreamShop)
-assets/css/estilo.css   tokens de cor e tipografia, layout, animações e movimento reduzido
-assets/js/app.js        abas do showcase, acordeão, lista de Ituzinhos e reveals
+assets/css/estilo.css   tokens de cor e tipografia, layout, cards de sabores, animações e movimento reduzido
+assets/js/app.js        abas de sabores, cards "Minha lista", acordeão, lista de Ituzinhos e reveals
 assets/fonts/           Gambarino 400 e General Sans 400/500/600 (woff2, auto-hospedadas)
-assets/img/             fotos otimizadas e imagem de compartilhamento (og-image.jpg)
+assets/img/             fotos de apoio (hero, passos, sobre) e og-image.jpg
+assets/img/sabores/     14 fotos quadradas dos cards, recortadas das fotos oficiais da Donna
 assets/favicon.svg      ícone
 _headers                cabeçalhos de segurança e cache (Cloudflare Pages)
 robots.txt, sitemap.xml
@@ -60,11 +60,11 @@ O deploy é feito a partir da pasta do projeto (somente os arquivos estáticos).
 
 ## Acessibilidade e movimento
 
-- Navegação por teclado nas abas (setas, Home e End) e no acordeão (setas, Home e End).
+- Navegação por teclado nas abas de sabores (setas, Home e End) e no acordeão (setas, Home e End).
 - Foco visível em todos os controles; link "Pular para o conteúdo".
 - Contraste de texto conferido nos fundos, botões e chips usados na página.
 - Com `prefers-reduced-motion: reduce`, nenhuma animação de entrada ou revelação esconde conteúdo.
-- Sem JavaScript, abas e chips somem, a lista mostra instruções e todos os passos do acordeão ficam abertos.
+- Sem JavaScript, as abas de sabores somem e todos os cards ficam visíveis com seus subtítulos, a lista mostra instruções (sem os botões) e todos os passos do acordeão ficam abertos.
 
 ## Créditos
 

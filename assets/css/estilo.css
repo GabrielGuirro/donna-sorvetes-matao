@@ -284,181 +284,168 @@ ul { padding: 0; list-style: none; }
 .hero__tel:hover { color: var(--ink); }
 
 /* ==========================================================================
-   2. SHOWCASE
+   2. SABORES — vitrine em cards (cardápio)
    ========================================================================== */
-.showcase {
+.sabores {
+  padding: 124px 0 128px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.sabores__head {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 88svh;
-  background: var(--bg);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 18px;
+  align-items: end;
 }
-.showcase__plate {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
+.sabores__title {
+  grid-column: 1 / 7;
+  color: var(--bg);
 }
-.showcase__fig {
-  width: 100%;
-  max-width: 660px;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: var(--tint);
+.sabores__lead {
+  grid-column: 8 / 13;
+  max-width: 48ch;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--on-ink-soft);
 }
-.showcase__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.showcase__copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  padding: 40px 40px 40px 24px;
-}
-.showcase__tabs {
+.sabores__tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 4px 30px;
+  margin-top: 44px;
 }
-.tab {
+.stab {
   -webkit-appearance: none;
   appearance: none;
-  padding: 4px 0 8px;
+  padding: 6px 0 10px;
   border: 0;
   border-bottom: 3px solid transparent;
   border-radius: 0;
   background: none;
   font: 500 var(--fs-body)/1.2 var(--sans);
-  color: var(--soft);
+  color: var(--on-ink-soft);
   cursor: pointer;
   transition: color .2s ease, border-color .2s ease;
 }
-.tab:hover { color: var(--ink); }
-.tab[aria-selected="true"] {
-  color: var(--ink);
+.stab:hover { color: var(--bg); }
+.stab[aria-selected="true"] {
+  color: var(--bg);
   font-weight: 600;
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--accent);
 }
-.showcase__mid { outline-offset: 6px; }
-.showcase__title {
-  font: 400 var(--fs-title)/0.98 var(--serif);
+.sabores .wrap :focus-visible { outline-color: currentColor; }
+.sabores__panel { margin-top: 34px; outline-offset: 8px; }
+html.js .sabores__panel { display: none; }
+html.js .sabores__panel.is-active { display: block; }
+.sabores__sub {
+  display: none;
+  margin-bottom: 22px;
+  font: 400 var(--fs-title)/1 var(--serif);
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--bg);
 }
-.showcase__desc {
-  margin-top: 38px;
-  max-width: 34ch;
-  font-size: var(--fs-body);
-  line-height: 1.5;
-  color: var(--ink);
-}
-.showcase__acts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 72px;
-  padding: 12px 16px;
-  font: 600 var(--fs-btn)/1.25 var(--sans);
-  text-align: center;
-  text-decoration: none;
-  transition: background-color .2s ease, transform .2s var(--ease);
-}
-.cell:active { transform: translateY(1px); }
-.cell--ink { background: var(--ink); color: var(--bg); }
-.cell--ink:hover { background: var(--ink-hover); }
-.cell--tone { background: var(--tint); color: var(--ink); }
-.cell--tone:hover { background: #DDBCB0; }
+.sabores__panel[data-spanel="ituzinhos"] { --field: var(--accent); }
+.sabores__panel[data-spanel="potes"] { --field: var(--berry); }
+.sabores__panel[data-spanel="picoles"] { --field: #DFA0B6; }
 
-/* ==========================================================================
-   3. CARDÁPIO
-   ========================================================================== */
-.menu {
-  padding: 128px 0 112px;
-  background: var(--bg);
-}
-.menu__title { margin: 0; }
-.menu__l1 {
-  display: inline-block;
-  padding-left: 3vw;
-}
-.menu__note {
-  margin-top: 34px;
-  max-width: 46ch;
-  font-size: var(--fs-body);
-  line-height: 1.5;
-  color: var(--soft);
-}
-.menu__grid {
+.sabores__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-  align-items: start;
-  margin-top: 88px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  align-items: stretch;
 }
-.menu__fig {
-  grid-column: 1 / 5;
-  grid-row: 1;
-  align-self: end;
-  justify-self: start;
-  width: 22vw;
-  max-width: 100%;
-  aspect-ratio: 4 / 5;
+.sabores__grid--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.sabor-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 24px;
   overflow: hidden;
-  background: var(--ink);
 }
-.menu__fig img { width: 100%; height: 100%; object-fit: cover; }
-.menu__label {
-  grid-column: 7 / 8;
-  grid-row: 1;
-  align-self: start;
-  padding-top: 2px;
+.sabor-card__media {
+  flex: none;
+  aspect-ratio: 1 / 1;
+  padding: 12px;
+  background: var(--field, var(--accent));
+}
+.sabor-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform .6s var(--ease);
+}
+.sabor-card:hover .sabor-card__img { transform: scale(1.035); }
+.sabor-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 14px 22px;
+  text-align: center;
+}
+.sabor-card__kind {
   font: 500 var(--fs-small)/1.3 var(--sans);
   color: var(--soft);
 }
-.menu__rows {
-  grid-column: 8 / 13;
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-.mrow {
-  display: grid;
-  grid-template-columns: 70px minmax(0, 1fr) auto;
-  column-gap: 12px;
-  align-items: baseline;
-  font: 400 var(--fs-btn)/1.4 var(--sans);
+.sabor-card__name {
+  font: 600 var(--fs-body)/1.25 var(--sans);
+  letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: balance;
 }
-.mrow__kind {
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--soft);
-  white-space: nowrap;
-}
-.mrow__item { color: var(--ink); }
-.mrow__val {
-  font-weight: 500;
-  text-align: right;
-  white-space: nowrap;
+.sabor-card__add {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tint);
   color: var(--ink);
+  font: 600 var(--fs-small)/1 var(--sans);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, transform .2s var(--ease);
 }
-.mrow:nth-child(4n+1):not(:first-child) { margin-top: 24px; }
-.menu__fine {
-  margin-top: 44px;
-  max-width: 60ch;
+.sabor-card__add:hover { background: #DDBCB0; }
+.sabor-card__add:active { transform: translateY(1px); }
+.sabor-card__add[aria-pressed="true"] { background: var(--berry); color: var(--on-berry); }
+.sabor-card__add[aria-pressed="true"]:hover { background: #8A2C4F; }
+.sabor-card__add .on { display: none; }
+.sabor-card__add[aria-pressed="true"] .on { display: inline; }
+.sabor-card__add[aria-pressed="true"] .off { display: none; }
+
+.sabores__more {
+  margin-top: 30px;
+  max-width: 64ch;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--on-ink-soft);
+}
+.sabores__more a,
+.sabores__fine a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sabores__fine {
+  margin-top: 26px;
+  max-width: 78ch;
   font-size: var(--fs-small);
   line-height: 1.55;
-  color: var(--soft);
+  color: var(--on-ink-soft);
 }
-.menu__fine a, .foot__meta a, .panel__fine a {
+
+.foot__meta a, .panel__fine a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -902,9 +889,9 @@ a.crow__in:hover { text-decoration: underline; text-decoration-thickness: 2px; t
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes drift {
-  from { transform: scale(1.04) translate3d(0, 0, 0); }
-  to { transform: scale(1.09) translate3d(0, -1.6%, 0); }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -927,35 +914,39 @@ a.crow__in:hover { text-decoration: underline; text-decoration-thickness: 2px; t
   }
   html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
-  /* imagem viva: prato do showcase em deriva lenta */
-  .showcase__img { animation: drift 26s ease-in-out infinite alternate; }
-
-  /* troca de aba do showcase */
-  .showcase__fig, .showcase__mid, .showcase__acts, .showcase__tabs {
-    transition: opacity .28s ease, transform .28s var(--ease);
-  }
-  .showcase.is-swapping .showcase__fig,
-  .showcase.is-swapping .showcase__mid,
-  .showcase.is-swapping .showcase__acts { opacity: .25; transform: translateY(6px); }
+  /* troca de aba dos sabores: o painel ativo entra de baixo para cima */
+  .sabores__panel.is-active { animation: panel-in .45s var(--ease) both; }
 }
 
 /* ==========================================================================
    RESPONSIVO
    ========================================================================== */
-@media (max-width: 1180px) {
-  .menu__label { display: none; }
-  .menu__rows { grid-column: 6 / 13; }
+@media (min-width: 1000px) {
+  .sabor-card--wide { flex-direction: row; align-items: stretch; }
+  .sabor-card--wide .sabor-card__media { flex: 0 0 42%; align-self: flex-start; }
+  .sabor-card--wide .sabor-card__body { align-items: flex-start; justify-content: center; gap: 8px; padding: 28px 30px; text-align: left; }
+  .sabor-card--wide .sabor-card__name { max-width: 22ch; font-size: var(--fs-lead); }
+}
+
+@media (max-width: 999px) {
+  .sabores__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sabor-card { flex-direction: row; align-items: stretch; }
+  .sabor-card__media { flex: 0 0 46%; align-self: flex-start; }
+  .sabor-card__body {
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .sabor-card__add { margin-top: 8px; }
 }
 
 @media (max-width: 900px) {
-  .menu__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 40px; margin-top: 64px; }
-  .menu__rows { grid-column: 1 / 13; grid-row: 1; }
-  .menu__fig { grid-column: 6 / 13; grid-row: 2; justify-self: end; width: min(52%, 320px); }
-  .menu__note { margin-top: 26px; }
-  .menu__fine { margin-top: 36px; }
-
-  .showcase__acts { grid-template-columns: 1fr; gap: 10px; }
-  .cell { min-height: 62px; }
+  .sabores__title,
+  .sabores__lead { grid-column: 1 / 13; }
+  .sabores__lead { max-width: 54ch; }
+  .sabores__tabs { margin-top: 36px; }
 
   .hero__foot { grid-template-columns: 1fr; row-gap: 20px; }
   .hero__line { grid-column: 1 / -1; max-width: 46ch; }
@@ -995,41 +986,28 @@ a.crow__in:hover { text-decoration: underline; text-decoration-thickness: 2px; t
   .hero { padding: 20px var(--pad) 22px; }
   .top { gap: 12px; }
   .top__extra,
-  .top__mobile,
   .top__place { display: none; }
   .hero__stage { padding: 14px 0; }
   .hero__acts { flex-direction: column; align-items: stretch; gap: 12px; }
   .hero__acts .btn { width: 100%; min-height: 56px; }
   .hero__tel { align-self: flex-start; }
 
-  .showcase { grid-template-columns: 1fr; min-height: 0; }
-  .showcase__plate { padding: 6px var(--pad) 0; }
-  .showcase__fig { max-width: none; }
-  .showcase__copy { padding: 22px var(--pad) 36px; gap: 22px; }
-  .showcase__title { font-size: var(--fs-title); }
-  .showcase__desc { margin-top: 14px; max-width: none; }
-  .showcase__acts { grid-template-columns: 1fr; gap: 10px; }
-  .cell { min-height: 60px; }
-
-  .menu { padding: 72px 0 72px; }
-  .menu__title { font-size: var(--fs-title); }
-  .menu__l1 { padding-left: 0; }
-  .menu__grid { display: flex; flex-direction: column; gap: 38px; margin-top: 40px; }
-  .menu__rows { gap: 0; }
-  .mrow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "kind val" "item item";
-    column-gap: 16px;
-    row-gap: 3px;
-    padding: 14px 0;
+  .sabores { padding: 72px 0 80px; }
+  .sabores__tabs { margin-top: 30px; gap: 4px 22px; }
+  .sabores__panel { margin-top: 26px; }
+  .sabores__grid { gap: 10px; }
+  .sabor-card { flex-direction: column; border-radius: 18px; }
+  .sabor-card__media { flex: none; padding: 8px; }
+  .sabor-card__img { border-radius: 11px; }
+  .sabor-card__body {
+    align-items: center;
+    gap: 4px;
+    padding: 12px 10px 14px;
+    text-align: center;
   }
-  .mrow__kind { grid-area: kind; padding-top: 3px; }
-  .mrow__val { grid-area: val; }
-  .mrow__item { grid-area: item; }
-  .mrow:nth-child(4n+1):not(:first-child) { margin-top: 22px; padding-top: 26px; }
-  .mrow:first-child { padding-top: 0; }
-  .menu__fig { order: 2; width: 60%; margin-left: auto; aspect-ratio: 4 / 5; }
-  .menu__fine { margin-top: 34px; }
+  .sabor-card__add { margin-top: auto; min-height: 38px; padding: 0 12px; }
+  .sabores__more { margin-top: 24px; }
+  .sabores__fine { margin-top: 20px; }
 
   .builder { padding: 72px 0 76px; }
   .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -1114,9 +1092,12 @@ a.crow__in:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 /* ==========================================================================
    FALLBACK SEM JAVASCRIPT E UTILITÁRIOS
    ========================================================================== */
-.no-js .showcase__tabs,
+.no-js .sabores__tabs,
+.no-js .sabor-card__add,
 .no-js .chips,
 .no-js .panel__acts { display: none; }
+.no-js .sabores__sub { display: block; }
+.no-js .sabores__panel + .sabores__panel { margin-top: 56px; }
 .no-js .stages {
   display: flex;
   flex-direction: column;

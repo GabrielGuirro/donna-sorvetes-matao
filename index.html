@@ -44,7 +44,7 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#destaques">Pular para o conteúdo</a>
+  <a class="skip" href="#sabores">Pular para o conteúdo</a>
 
   <main id="conteudo">
 
@@ -53,9 +53,8 @@
       <header class="top">
         <a class="top__mark" href="#inicio">Donna Sorvetes<span class="top__place"> · Matão</span></a>
         <nav class="top__nav" aria-label="Principal">
-          <a href="#destaques">Destaques</a>
-          <a href="#cardapio" class="top__mobile">Cardápio</a>
-          <a href="#lista" class="top__extra">Lista</a>
+          <a href="#sabores">Sabores</a>
+          <a href="#lista">Lista</a>
           <a href="#sobre" class="top__extra">Sobre</a>
           <a href="#como-comprar" class="top__extra">Como comprar</a>
           <a href="#contato">Contato</a>
@@ -81,65 +80,179 @@
       </div>
     </section>
 
-    <!-- 2. SHOWCASE: prato quadrado + abas -->
-    <section class="showcase" id="destaques" aria-labelledby="showcase-title" data-showcase>
-      <div class="showcase__plate">
-        <figure class="showcase__fig" data-showcase-fig>
-          <img class="showcase__img" data-showcase-img src="assets/img/showcase-ituzinhos.jpg" width="1000" height="1000" alt="Mão segurando um Ituzinho de iogurte com frutas vermelhas diante do freezer da Donna" loading="lazy" decoding="async">
-        </figure>
-      </div>
-
-      <div class="showcase__copy">
-        <div class="showcase__tabs" role="tablist" aria-label="Categorias de produtos">
-          <button class="tab is-active" type="button" role="tab" id="tab-ituzinhos" aria-selected="true" aria-controls="showcase-panel" data-tab="ituzinhos">Ituzinhos</button>
-          <button class="tab" type="button" role="tab" id="tab-potes" aria-selected="false" aria-controls="showcase-panel" data-tab="potes" tabindex="-1">Potes</button>
-          <button class="tab" type="button" role="tab" id="tab-picoles" aria-selected="false" aria-controls="showcase-panel" data-tab="picoles" tabindex="-1">Picolés</button>
-        </div>
-
-        <div class="showcase__mid" id="showcase-panel" role="tabpanel" aria-labelledby="tab-ituzinhos" tabindex="0">
-          <h2 class="showcase__title" id="showcase-title" data-showcase-title>Ituzinhos</h2>
-          <p class="showcase__desc" data-showcase-desc>Pequenos, coloridos e cheios de sabor: os Ituzinhos são o ponto forte da Donna. Frutas, cremosos e recheados saem do freezer direto para o seu copo.</p>
-        </div>
-
-        <div class="showcase__acts" data-showcase-acts>
-          <a class="cell cell--ink" href="#lista" data-showcase-a1>Montar minha lista</a>
-          <a class="cell cell--tone" href="#cardapio" data-showcase-a2>Ver sabores</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. LISTA / CARDÁPIO: declaração + tabela empurrada para a direita -->
-    <section class="menu" id="cardapio" aria-labelledby="cardapio-title">
+    <!-- 2. SABORES: vitrine em cards, com abas por categoria -->
+    <section class="sabores" id="sabores" aria-labelledby="sabores-title" data-sabores>
       <div class="wrap">
-        <h2 class="display menu__title reveal" id="cardapio-title"><span class="menu__l1">O que tem</span><br>na loja</h2>
-        <p class="menu__note reveal">Lista de referência com sabores e formatos já divulgados pela Donna. Valores, tamanhos disponíveis e sabores do dia em Matão: consulte a loja.</p>
-
-        <div class="menu__grid">
-          <figure class="menu__fig reveal">
-            <img src="assets/img/cardapio-totale.jpg" width="800" height="1000" alt="Barras da linha Totale, com casquinha grossa e recheio, empilhadas sobre fundo escuro" loading="lazy" decoding="async">
-          </figure>
-
-          <span class="menu__label" aria-hidden="true">Sabores</span>
-
-          <ul class="menu__rows" role="list">
-            <li class="mrow reveal"><span class="mrow__kind">Ituzinho</span><span class="mrow__item">frutas: abacaxi, groselha, limão, tamarindo</span><span class="mrow__val">por unidade</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Ituzinho</span><span class="mrow__item">cremosos: coco queimado, flocos, milho verde</span><span class="mrow__val">por unidade</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Ituzinho</span><span class="mrow__item">recheados: ninho trufado, churros, sensação</span><span class="mrow__val">por unidade</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Ituzinho</span><span class="mrow__item">especiais: iogurte com frutas vermelhas</span><span class="mrow__val">por unidade</span></li>
-
-            <li class="mrow reveal"><span class="mrow__kind">Pote 2 L</span><span class="mrow__item">napolitano, brigadeiro, flocos, doce de leite</span><span class="mrow__val">para levar</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Pote 3 L</span><span class="mrow__item">ninho trufado, diamante, laka, coco branco</span><span class="mrow__val">para levar</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Pote 5 L</span><span class="mrow__item">ninho trufado, limão, mousse de maracujá</span><span class="mrow__val">para levar</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Pote 5 L</span><span class="mrow__item">diamante, morango, flocos creme brigadeiro</span><span class="mrow__val">para levar</span></li>
-
-            <li class="mrow reveal"><span class="mrow__kind">Picolé</span><span class="mrow__item">abacaxi, açaí, goiaba, graviola, maracujá</span><span class="mrow__val">por unidade</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Picolé</span><span class="mrow__item">chocolate, coco branco, morango, milho verde</span><span class="mrow__val">por unidade</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Picolé</span><span class="mrow__item">limão suíço, mini saia, amendoim, groselha</span><span class="mrow__val">por unidade</span></li>
-            <li class="mrow reveal"><span class="mrow__kind">Totale</span><span class="mrow__item">recheios: ninho, morango, doce de leite</span><span class="mrow__val">por unidade</span></li>
-          </ul>
+        <div class="sabores__head">
+          <h2 class="display sabores__title reveal" id="sabores-title">Sabores<br>da Donna</h2>
+          <p class="sabores__lead reveal">Ituzinhos, potes e picolés: os sabores que a Donna já divulgou, apresentados um a um. Toque em “+ Minha lista” para levar um Ituzinho para a sua lista aqui embaixo.</p>
         </div>
 
-        <p class="menu__fine reveal">Os sabores variam por lote e por unidade. Para saber o que está no freezer de Matão hoje e quanto custa, ligue <a href="tel:+551633829742">(16) 3382-9742</a>.</p>
+        <div class="sabores__tabs" role="tablist" aria-label="Categorias de sabores">
+          <button class="stab is-active" type="button" role="tab" id="stab-ituzinhos" aria-selected="true" aria-controls="spanel-ituzinhos" data-stab="ituzinhos">Ituzinhos</button>
+          <button class="stab" type="button" role="tab" id="stab-potes" aria-selected="false" aria-controls="spanel-potes" data-stab="potes" tabindex="-1">Potes</button>
+          <button class="stab" type="button" role="tab" id="stab-picoles" aria-selected="false" aria-controls="spanel-picoles" data-stab="picoles" tabindex="-1">Picolés e Totale</button>
+        </div>
+
+        <!-- Ituzinhos: 8 sabores com foto + os outros 16 na lista -->
+        <div class="sabores__panel is-active" id="spanel-ituzinhos" role="tabpanel" aria-labelledby="stab-ituzinhos" data-spanel="ituzinhos" tabindex="0">
+          <h3 class="sabores__sub">Ituzinhos</h3>
+          <ul class="sabores__grid" role="list">
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/ituzinho-acai-leite-condensado.jpg" width="640" height="640" alt="Embalagens do Ituzinho de açaí com leite condensado da Donna no freezer" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Ituzinho · por unidade</p>
+                <h3 class="sabor-card__name">Açaí com leite condensado</h3>
+                <button class="sabor-card__add" type="button" data-add-sabor="açaí com leite condensado" aria-pressed="false"><span class="off" aria-hidden="true">+ Minha lista</span><span class="on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar açaí com leite condensado à minha lista</span></button>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/ituzinho-leite-condensado.jpg" width="640" height="640" alt="Embalagens azuis do Ituzinho de leite condensado da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Ituzinho · por unidade</p>
+                <h3 class="sabor-card__name">Leite condensado</h3>
+                <button class="sabor-card__add" type="button" data-add-sabor="leite condensado" aria-pressed="false"><span class="off" aria-hidden="true">+ Minha lista</span><span class="on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar leite condensado à minha lista</span></button>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/ituzinho-milho-verde.jpg" width="640" height="640" alt="Embalagens verdes do Ituzinho de milho verde da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Ituzinho · por unidade</p>
+                <h3 class="sabor-card__name">Milho verde</h3>
+                <button class="sabor-card__add" type="button" data-add-sabor="milho verde" aria-pressed="false"><span class="off" aria-hidden="true">+ Minha lista</span><span class="on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar milho verde à minha lista</span></button>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/ituzinho-chocolate-branco.jpg" width="640" height="640" alt="Embalagens do Ituzinho de chocolate branco da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Ituzinho · por unidade</p>
+                <h3 class="sabor-card__name">Chocolate branco</h3>
+                <button class="sabor-card__add" type="button" data-add-sabor="chocolate branco" aria-pressed="false"><span class="off" aria-hidden="true">+ Minha lista</span><span class="on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar chocolate branco à minha lista</span></button>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/ituzinho-churros.jpg" width="640" height="640" alt="Embalagens laranja do Ituzinho de churros da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Ituzinho · por unidade</p>
+                <h3 class="sabor-card__name">Churros</h3>
+                <button class="sabor-card__add" type="button" data-add-sabor="churros" aria-pressed="false"><span class="off" aria-hidden="true">+ Minha lista</span><span class="on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar churros à minha lista</span></button>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/ituzinho-sensacao.jpg" width="640" height="640" alt="Embalagens rosas do Ituzinho de sensação da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Ituzinho · por unidade</p>
+                <h3 class="sabor-card__name">Sensação</h3>
+                <button class="sabor-card__add" type="button" data-add-sabor="sensação" aria-pressed="false"><span class="off" aria-hidden="true">+ Minha lista</span><span class="on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar sensação à minha lista</span></button>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/ituzinho-coco-branco.jpg" width="640" height="640" alt="Embalagens brancas do Ituzinho de coco branco da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Ituzinho · por unidade</p>
+                <h3 class="sabor-card__name">Coco branco</h3>
+                <button class="sabor-card__add" type="button" data-add-sabor="coco branco" aria-pressed="false"><span class="off" aria-hidden="true">+ Minha lista</span><span class="on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar coco branco à minha lista</span></button>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/ituzinho-iogurte-frutas-vermelhas.jpg" width="640" height="640" alt="Mão segurando um Ituzinho de iogurte com frutas vermelhas diante do freezer da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Ituzinho · por unidade</p>
+                <h3 class="sabor-card__name">Iogurte com frutas vermelhas</h3>
+                <button class="sabor-card__add" type="button" data-add-sabor="iogurte com frutas vermelhas" aria-pressed="false"><span class="off" aria-hidden="true">+ Minha lista</span><span class="on" aria-hidden="true">Na lista</span><span class="sr-only">Adicionar iogurte com frutas vermelhas à minha lista</span></button>
+              </div>
+            </li>
+          </ul>
+          <p class="sabores__more reveal">São 24 sabores de Ituzinho. Os oito com foto estão acima; os outros dezesseis (abacaxi, abacaxi suíço, chocolate trufado, coco queimado, flocos, groselha, limão, limão suíço, mini saia, morango moreno, mousse de maracujá, ninho trufado, Nutella, Romeu e Julieta, tamarindo e uva) estão na <a href="#lista">lista para montar</a> logo abaixo.</p>
+        </div>
+
+        <!-- Potes: 4 sabores com foto + os demais na lista -->
+        <div class="sabores__panel" id="spanel-potes" role="tabpanel" aria-labelledby="stab-potes" data-spanel="potes" tabindex="0">
+          <h3 class="sabores__sub">Potes</h3>
+          <ul class="sabores__grid" role="list">
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/pote-acai.jpg" width="640" height="640" alt="Pote de 2 L de açaí da Donna com tampa roxa" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Pote 2 L · para levar</p>
+                <h3 class="sabor-card__name">Açaí</h3>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/pote-chocolate-zero.jpg" width="640" height="640" alt="Pote de chocolate zero açúcar da Donna com tampa amarela" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Pote 2 L · para levar</p>
+                <h3 class="sabor-card__name">Chocolate zero açúcar</h3>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/pote-chocolate-milk-cream.jpg" width="640" height="640" alt="Pote de chocolate e milk cream da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Pote · para levar</p>
+                <h3 class="sabor-card__name">Chocolate e milk cream</h3>
+              </div>
+            </li>
+            <li class="sabor-card reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/pote-flocos-creme-brigadeiro.jpg" width="640" height="640" alt="Pote de 2 L de flocos creme brigadeiro da Donna" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Pote 2 L · para levar</p>
+                <h3 class="sabor-card__name">Flocos creme brigadeiro</h3>
+              </div>
+            </li>
+          </ul>
+          <p class="sabores__more reveal">Potes de 2 L, 3 L e 5 L para levar. Além dos quatro com foto, a Donna já divulgou napolitano, brigadeiro, flocos, doce de leite, ninho trufado, diamante, laka, coco branco, limão, mousse de maracujá e morango. A disponibilidade varia por lote.</p>
+        </div>
+
+        <!-- Picolés e Totale: 2 cards largos + a lista de sabores -->
+        <div class="sabores__panel" id="spanel-picoles" role="tabpanel" aria-labelledby="stab-picoles" data-spanel="picoles" tabindex="0">
+          <h3 class="sabores__sub">Picolés e Totale</h3>
+          <ul class="sabores__grid sabores__grid--duo" role="list">
+            <li class="sabor-card sabor-card--wide reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/picole-chocolate.jpg" width="640" height="640" alt="Mão com esmalte roxo segurando um picolé de chocolate da Donna diante da parede amarela com a marca" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Picolé · por unidade</p>
+                <h3 class="sabor-card__name">Chocolate</h3>
+              </div>
+            </li>
+            <li class="sabor-card sabor-card--wide reveal">
+              <figure class="sabor-card__media">
+                <img class="sabor-card__img" src="assets/img/sabores/totale.jpg" width="640" height="640" alt="Quatro picolés da linha Totale da Donna cortados, mostrando os recheios" loading="lazy" decoding="async">
+              </figure>
+              <div class="sabor-card__body">
+                <p class="sabor-card__kind">Totale · por unidade</p>
+                <h3 class="sabor-card__name">Ninho, morango e doce de leite</h3>
+              </div>
+            </li>
+          </ul>
+          <p class="sabores__more reveal">Picolés de frutas: abacaxi, açaí, goiaba, graviola, groselha, limão, maracujá, tamarindo e uva. Cremosos: chocolate, coco branco, morango, milho verde e leite condensado. Especiais: limão suíço, mini saia, amendoim, doce de leite, morango com leite condensado e pinta-língua azul. Linha Totale: recheios de ninho, morango e doce de leite. Todos por unidade; confirme os sabores do dia com a loja.</p>
+        </div>
+
+        <p class="sabores__fine reveal">Sabores, tamanhos e formatos já divulgados pela Donna; a disponibilidade em Matão varia por lote. Valores e o que está no freezer hoje: ligue <a href="tel:+551633829742">(16) 3382-9742</a>.</p>
       </div>
     </section>
 
@@ -153,30 +266,30 @@
 
         <div class="builder__pick reveal" data-builder>
           <div class="chips" role="group" aria-label="Sabores de Ituzinho para lembrar">
-            <button class="chip" type="button" aria-pressed="false">abacaxi</button>
-            <button class="chip" type="button" aria-pressed="false">abacaxi suíço</button>
-            <button class="chip" type="button" aria-pressed="false">açaí com leite condensado</button>
-            <button class="chip" type="button" aria-pressed="false">chocolate branco</button>
-            <button class="chip" type="button" aria-pressed="false">chocolate trufado</button>
-            <button class="chip" type="button" aria-pressed="false">churros</button>
-            <button class="chip" type="button" aria-pressed="false">coco branco</button>
-            <button class="chip" type="button" aria-pressed="false">coco queimado</button>
-            <button class="chip" type="button" aria-pressed="false">flocos</button>
-            <button class="chip" type="button" aria-pressed="false">groselha</button>
-            <button class="chip" type="button" aria-pressed="false">iogurte com frutas vermelhas</button>
-            <button class="chip" type="button" aria-pressed="false">leite condensado</button>
-            <button class="chip" type="button" aria-pressed="false">limão</button>
-            <button class="chip" type="button" aria-pressed="false">limão suíço</button>
-            <button class="chip" type="button" aria-pressed="false">milho verde</button>
-            <button class="chip" type="button" aria-pressed="false">mini saia</button>
-            <button class="chip" type="button" aria-pressed="false">morango moreno</button>
-            <button class="chip" type="button" aria-pressed="false">mousse de maracujá</button>
-            <button class="chip" type="button" aria-pressed="false">ninho trufado</button>
-            <button class="chip" type="button" aria-pressed="false">Nutella</button>
-            <button class="chip" type="button" aria-pressed="false">Romeu e Julieta</button>
-            <button class="chip" type="button" aria-pressed="false">sensação</button>
-            <button class="chip" type="button" aria-pressed="false">tamarindo</button>
-            <button class="chip" type="button" aria-pressed="false">uva</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="abacaxi">abacaxi</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="abacaxi suíço">abacaxi suíço</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="açaí com leite condensado">açaí com leite condensado</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="chocolate branco">chocolate branco</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="chocolate trufado">chocolate trufado</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="churros">churros</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="coco branco">coco branco</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="coco queimado">coco queimado</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="flocos">flocos</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="groselha">groselha</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="iogurte com frutas vermelhas">iogurte com frutas vermelhas</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="leite condensado">leite condensado</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="limão">limão</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="limão suíço">limão suíço</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="milho verde">milho verde</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="mini saia">mini saia</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="morango moreno">morango moreno</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="mousse de maracujá">mousse de maracujá</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="ninho trufado">ninho trufado</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="Nutella">Nutella</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="Romeu e Julieta">Romeu e Julieta</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="sensação">sensação</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="tamarindo">tamarindo</button>
+            <button class="chip" type="button" aria-pressed="false" data-sabor="uva">uva</button>
           </div>
           <p class="builder__hint">São sabores já divulgados pela Donna; podem não estar todos disponíveis em Matão no mesmo dia.</p>
         </div>
