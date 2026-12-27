@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://donna-sorvetes-matao.pages.dev/sitemap.xml
