@@ -1,45 +1,61 @@
 # Donna Sorvetes · Matão/SP
 
-Vitrine digital da **Donna Sorvetes – Matão/SP**: Ituzinhos, potes de sorvete (2 L, 3 L e 5 L), picolés e linha Totale, com endereço, horário e telefone da loja.
+Cardápio digital da **Donna Sorvetes – Matão/SP**: Ituzinhos, picolés, potes de sorvete (2 L, 3 L e 5 L) e açaí, com valores da tabela oficial da loja, endereço, horário e telefones.
 
-O site é uma página estática (HTML, CSS e JavaScript sem dependências), feita para celular em primeiro lugar. Não tem checkout, pagamento, carrinho nem painel administrativo.
+Página estática (HTML, CSS e JavaScript sem dependências), feita para celular em primeiro lugar. Não tem checkout, pagamento, carrinho nem painel administrativo.
 
 **Endereço publicado:** https://donna-sorvetes-matao.pages.dev
 
 ## O que tem na página
 
-- **Hero** com o nome DONNA como monumento e a foto do freezer da Donna no lugar do "O".
-- **Sabores** em cards no estilo cardápio digital: placa colorida arredondada com o **recorte do produto saindo por cima** (fundo transparente) e base clara com o tipo do produto e o sabor em negrito. Três abas: Ituzinhos (8 sabores), Potes (4) e Picolés e cones (picolé de chocolate, linha Totale, cascão e copo Donna). Cada card de Ituzinho tem o botão "+ Minha lista", que marca o sabor direto na lista logo abaixo. Abaixo dos cards de cada aba ficam os demais sabores já divulgados pela Donna.
-- **Sua lista de Ituzinhos** (coisa viva): 24 sabores em botões que montam uma lista para copiar e levar na conversa com a loja. A lista não é pedido, não reserva sabores e não tem valor.
-- **Sobre** com a foto do copo como capitular.
-- **Como comprar**: acordeão em quatro passos (monte a lista, confirme com a loja, retire em Matão, leve para casa).
-- **Contato** em linhas de display, com link para o mapa e para o telefone.
-- **Chamada final** e rodapé com o nome em largura total.
+- **Topo e hero**: "Sorvete da Donna em Matão", resumo com preços iniciais, botões "Ver o cardápio" e "Ligar", horário/endereço/telefone e uma vitrine com copo, cascão e picolé recortados sobre uma placa rosa.
+- **Cardápio** (fundo rosado), com atalhos para cada categoria:
+  - **Ituzinhos · R$ 2,75 cada**: 8 cartões com foto (Açaí, Iogurte, Churros, Sensação, Chocolate branco, Leite condensado, Coco branco, Milho verde), cada um com o botão "+ Minha lista"; em seguida, a lista completa dos 27 sabores (15 recheados, 7 sem recheio e 5 de frutas/águas) e os premium (Skimo e Dueto, R$ 4,00).
+  - **Picolés e outros · R$ 2,20 cada**: os 11 sabores de picolé (com a descrição dos recheados) e, em "Também na vitrine", Totale Zero (R$ 6,00), Skimo (R$ 4,00) e Dueto (R$ 4,00).
+  - **Potes e açaí**: potes de 2 L (R$ 40,00), 3 L (R$ 55,00), 5 L (R$ 80,00) e 2 L zero açúcar (R$ 60,00); açaí de 200 g (R$ 8,00), 2 L (R$ 46,00), 3 L (R$ 65,00), 5 L (R$ 95,00) e 8,5 L (consulte); as combinações de sabores de cada tamanho de pote, conforme a planilha da loja.
+- **Monte sua lista de Ituzinhos** (coisa viva): os 27 sabores em botões que montam uma lista para copiar ou mostrar na loja. A lista não é pedido, não reserva sabores e não tem valor.
+- **Onde fica a loja**: endereço, horário, telefone da loja, contato do Valter, Instagram, botão de rota no Google Maps e um painel "Antes de sair de casa".
+- **Rodapé** com o nome Donna em largura total, créditos das fotos e aviso de valores.
 
-## Dados comerciais
+## Origem dos dados (tabelas oficiais)
 
-- Preços, condições de entrega, atacado e disponibilidade diária de sabores **não foram confirmados** e por isso aparecem como "consulte a loja" / "confirme com a loja".
-- Endereço, telefone, horário e mapa usam informações públicas do Instagram local (`@donnasorvetesmatao`) e do Google Maps; confirme antes de publicar mudanças.
-- As fotos de produtos são do Instagram oficial `@donnasorvetesoficial` e estão creditadas no rodapé. Não há fotos próprias da loja de Matão neste projeto.
-- Os recortes dos cards (`assets/img/sabores/cut/`) foram feitos a partir dessas fotos oficiais: parte por remoção de fundo direta (picolé, Totale, açaí, cascão, copo) e parte por edição com IA de imagem para isolar embalagem/pote que só apareciam em fotos com vários produtos juntos (Ituzinhos e potes). A embalagem reproduz o design real das fotos, mas vale conferir antes de tratar como foto oficial.
+- `TABELA ITUZINHOS.docx` (OneDrive · DONNA SORVETES): sabores de Ituzinho e categorias, preço R$ 2,75 e premium R$ 4,00.
+- `TABELA PICOLÉS.docx`: lista de picolés.
+- `TABELA VALORES.docx`: valores de potes, açaí, Totale Zero, Skimo, Ituzinho e picolé; telefones e Instagram.
+- `Livro1.pdf` / `Livro1.xlsx`: combinações de sabores dos potes de 2 L, 3 L e 5 L e tamanhos de açaí.
+- Endereço, horário e mapa: Google Maps e perfil `@donnasorvetesmatao`.
+
+> Os arquivos da loja continuam sendo a fonte da verdade: se algum valor ou sabor mudar, atualize `index.html` (as listas estão em texto puro, sem banco de dados).
+
+## Dados a confirmar
+
+- O açaí de 8,5 L aparece na planilha de potes, mas não tem preço na tabela de valores; no site está como "consulte".
+- Horário (seg a dom, 10h às 19h) veio do Google Maps; feriados podem variar.
+- Não há informação confirmada sobre entrega, WhatsApp comercial ou atacado; o site só publica telefones para ligação.
 
 ## Estrutura
 
 ```
 index.html              página única, com metadados, Open Graph e JSON-LD (IceCreamShop)
-assets/css/estilo.css   tokens de cor e tipografia, layout, cards de sabores, animações e movimento reduzido
-assets/js/app.js        abas de sabores, cards "Minha lista", acordeão, lista de Ituzinhos e reveals
+assets/css/estilo.css   tokens de cor e tipografia, layout, cartões, animações e movimento reduzido
+assets/js/app.js        lista de Ituzinhos (chips + botões dos cartões + copiar/limpar) e reveals
 assets/fonts/           Gambarino 400 e General Sans 400/500/600 (woff2, auto-hospedadas)
-assets/img/             fotos de apoio (hero, passos, sobre) e og-image.jpg
-assets/img/sabores/cut/  16 recortes com fundo transparente (WebP) usados nos cards
+assets/img/             og-image.jpg e recortes dos produtos
+assets/img/sabores/cut/ 13 recortes com fundo transparente (WebP) usados nos cartões e vitrines
 assets/favicon.svg      ícone
 _headers                cabeçalhos de segurança e cache (Cloudflare Pages)
 robots.txt, sitemap.xml
 ```
 
-## Rodar localmente
+### Sobre os recortes
 
-Qualquer servidor estático serve. Por exemplo:
+Os recortes em `assets/img/sabores/cut/` foram feitos a partir das fotos oficiais do Instagram `@donnasorvetesoficial`:
+
+- **Remoção de fundo direta** (rembg): picolé de chocolate, Totale, cascão, copo Donna, pote de açaí e pote de flocos, creme e brigadeiro.
+- **Isolamento com IA de imagem** sobre a foto oficial, quando o produto só aparecia junto de outros: embalagens dos Ituzinhos (açaí, leite condensado, milho verde, chocolate branco, churros, sensação, coco branco, iogurte) e o pote de chocolate zero açúcar. A embalagem reproduz o design real, mas é uma reconstrução: vale conferir antes de tratar como foto oficial.
+- Fotos próprias da loja de Matão podem substituir qualquer recorte mantendo o mesmo estilo de cartão.
+
+## Rodar localmente
 
 ```powershell
 npx serve .
@@ -51,21 +67,18 @@ Também funciona abrindo `index.html` direto no navegador.
 
 ## Publicar no Cloudflare Pages
 
-O projeto já está ligado ao projeto `donna-sorvetes-matao` do Cloudflare Pages:
-
 ```powershell
-npx wrangler pages deploy . --project-name donna-sorvetes-matao
+npx wrangler pages deploy . --project-name donna-sorvetes-matao --branch main
 ```
 
-O deploy é feito a partir da pasta do projeto (somente os arquivos estáticos). Para usar um domínio próprio, adicione o domínio no painel do Cloudflare Pages e ajuste `canonical` e `og:image` no `index.html` se o endereço mudar.
+(O projeto `donna-sorvetes-matao` já existe no Cloudflare Pages; o deploy envia os arquivos estáticos da pasta.)
 
 ## Acessibilidade e movimento
 
-- Navegação por teclado nas abas de sabores (setas, Home e End) e no acordeão (setas, Home e End).
-- Foco visível em todos os controles; link "Pular para o conteúdo".
-- Contraste de texto conferido nos fundos, botões e chips usados na página.
-- Com `prefers-reduced-motion: reduce`, nenhuma animação de entrada ou revelação esconde conteúdo.
-- Sem JavaScript, as abas de sabores somem e todos os cards ficam visíveis com seus subtítulos, a lista mostra instruções (sem os botões) e todos os passos do acordeão ficam abertos.
+- Lista de Ituzinhos com `aria-pressed`, contador e status em `role="status"`; copiar usa Clipboard API com fallback.
+- Foco visível em todos os controles; link "Pular para o cardápio".
+- Com `prefers-reduced-motion: reduce`, nada anima e nenhum conteúdo fica escondido.
+- Sem JavaScript, os chips e botões da lista somem, aparece uma instrução para anotar os sabores e ligar, e todo o cardápio continua legível.
 
 ## Créditos
 
