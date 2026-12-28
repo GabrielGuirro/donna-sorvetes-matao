@@ -14,8 +14,20 @@ Página estática (HTML, CSS e JavaScript sem dependências), feita para celular
   - **Picolés e outros**: os 11 sabores de picolé a R$ 2,20 cada em cartões (Chocolate com foto oficial, os demais com a imagem padrão `padrao-picole.webp`) e, abaixo, os cartões de Totale Zero (R$ 6,00), Skimo (R$ 4,00) e Dueto (R$ 4,00).
   - **Potes e açaí**: potes de 2 L (R$ 40,00), 3 L (R$ 55,00), 5 L (R$ 80,00) e 2 L zero açúcar (R$ 60,00); açaí de 200 g (R$ 8,00), 2 L (R$ 46,00), 3 L (R$ 65,00), 5 L (R$ 95,00) e 8,5 L (consulte); as combinações de sabores de cada tamanho de pote, conforme a planilha da loja.
 - **Sua lista de Ituzinhos** (coisa viva): é montada pelos botões "+ Minha lista" dos cartões. O painel mostra a contagem, os sabores escolhidos, "Copiar lista", "Limpar" e "Ligar para a loja". A lista não é pedido, não reserva sabores e não tem valor.
-- **Onde fica a loja**: endereço, horário, telefone da loja, contato do Valter, Instagram, botão de rota no Google Maps e um painel "Antes de sair de casa".
-- **Rodapé** com o nome Donna em largura total, créditos das fotos e aviso de valores.
+- **Onde fica a loja**: endereço, horário de funcionamento do Google (com "aberto agora / fechado" calculado no fuso de São Paulo e o dia de hoje destacado), contatos (loja, Valter, Instagram), botões de rota e ligar, e um mapa do Google incorporado.
+- **Avaliações do Google**: logo abaixo, o resumo do perfil no Google (nota 4,7, "Excelente", "Com base em 42 avaliações" e link para o perfil) com cartões das avaliações reais (até 4 no desktop, 1 no celular), com "Leia mais".
+- **Rodapé** profissional: marca e descrição, colunas de links do cardápio, contato e horário, e a linha legal com "© ano Donna Sorvetes · Matão/SP. Todos os direitos reservados.", "CNPJ 2.367.081/0001-41" e o crédito das fotos.
+
+## Horários, mapa e avaliações do Google
+
+Mesmo racional do site da JVP (`jvpenergiasolar.pages.dev`): os dados do Google são **buscados fora do navegador** e o site é estático.
+
+- `assets/js/google-data.js` é a única fonte dos dados do Google no site (nota, total, horários, períodos e avaliações). O site não chama nenhuma API no navegador.
+- `scripts/sync-google.mjs` atualiza esse arquivo pela **Places API (New)** usando a chave secreta `GOOGLE_PLACES_API_KEY` (nunca vai para o navegador) e o Place ID `ChIJIdB20sofuZQRY4pQL3arLt8` (perfil "Sorvete Dio Madona"):
+  `GOOGLE_PLACES_API_KEY=... node scripts/sync-google.mjs` (ou `--raw=resposta.json` para converter uma resposta salva).
+- O snapshot atual foi lido do perfil público do Google Maps em 28/12/2026: nota **4,7**, **42 avaliações**, horário **todos os dias, 10h às 19h**, e as 5 avaliações que o Google exibe (os cartões mostram as de 5 estrelas: Lucas Batista, Danilo Silva, marcelo galli e Renato Meireles; a de 4 estrelas de Rodrigo Regi Peracini fica no arquivo, filtrada por `minRating`).
+- O mapa é o embed do Google Maps (`google.com/maps/embed`), que funciona em iframe sem chave de API; o pin aponta para o perfil da loja.
+- O status "Aberto agora · fecha às 19:00" / "Fechado agora · abre seg. às 10:00" é calculado no navegador a partir de `periods`, no fuso `America/Sao_Paulo` (sem JavaScript, aparece "Seg a dom, 10h às 19h").
 
 ## Origem dos dados (tabelas oficiais)
 
@@ -23,14 +35,14 @@ Página estática (HTML, CSS e JavaScript sem dependências), feita para celular
 - `TABELA PICOLÉS.docx`: lista de picolés.
 - `TABELA VALORES.docx`: valores de potes, açaí, Totale Zero, Skimo, Ituzinho e picolé; telefones e Instagram.
 - `Livro1.pdf` / `Livro1.xlsx`: combinações de sabores dos potes de 2 L, 3 L e 5 L e tamanhos de açaí.
-- Endereço, horário e mapa: Google Maps e perfil `@donnasorvetesmatao`.
+- Endereço, horário, nota, avaliações e mapa: perfil no Google Maps ("Sorvete Dio Madona", Place ID `ChIJIdB20sofuZQRY4pQL3arLt8`) e Instagram `@donnasorvetesmatao`. CNPJ e nome de exibição fornecidos pelo cliente.
 
 > Os arquivos da loja continuam sendo a fonte da verdade: se algum valor ou sabor mudar, atualize `index.html` (as listas estão em texto puro, sem banco de dados).
 
 ## Dados a confirmar
 
 - O açaí de 8,5 L aparece na planilha de potes, mas não tem preço na tabela de valores; no site está como "consulte".
-- Horário (seg a dom, 10h às 19h) veio do Google Maps; feriados podem variar.
+- Horário: todos os dias, 10h às 19h (perfil no Google Maps); feriados podem variar, o site avisa isso.
 - Não há informação confirmada sobre entrega, WhatsApp comercial ou atacado; o site só publica telefones para ligação.
 
 ## Estrutura
@@ -38,7 +50,9 @@ Página estática (HTML, CSS e JavaScript sem dependências), feita para celular
 ```
 index.html              página única, com metadados, Open Graph e JSON-LD (IceCreamShop)
 assets/css/estilo.css   tokens de cor e tipografia, layout, cartões, animações e movimento reduzido
-assets/js/app.js        lista de Ituzinhos (botões dos cartões + copiar/limpar) e reveals
+assets/js/app.js        lista de Ituzinhos, horário (aberto/fechado), avaliações do Google, ano do rodapé e reveals
+assets/js/google-data.js dados do perfil no Google (Place ID, nota, avaliações, horários) — gerado por scripts/sync-google.mjs
+scripts/sync-google.mjs  atualiza google-data.js pela Places API (New) com GOOGLE_PLACES_API_KEY
 assets/fonts/           Gambarino 400 e General Sans 400/500/600 (woff2, auto-hospedadas)
 assets/img/             og-image.jpg e recortes dos produtos
 assets/img/sabores/cut/ 13 recortes com fundo transparente + 2 imagens padrão (WebP)
@@ -77,9 +91,10 @@ npx wrangler pages deploy . --project-name donna-sorvetes-matao --branch main
 ## Acessibilidade e movimento
 
 - Os botões "+ Minha lista" dos cartões usam `aria-pressed`, com contador e status em `role="status"`; copiar usa Clipboard API com fallback.
+- O ano do rodapé é atualizado pelo JavaScript; as avaliações do Google só aparecem quando há dados reais em `google-data.js` (nunca há depoimento inventado). Sem JavaScript, um `<noscript>` mostra a nota e o link do Google.
 - Foco visível em todos os controles; link "Pular para o cardápio".
 - Com `prefers-reduced-motion: reduce`, nada anima e nenhum conteúdo fica escondido.
-- Sem JavaScript, os botões "+ Minha lista" e o painel de ações somem, aparece uma instrução para anotar os sabores e ligar, e todo o cardápio continua legível.
+- Sem JavaScript, os botões "+ Minha lista" e o painel de ações somem, aparece uma instrução para anotar os sabores e ligar, e todo o cardápio (com o mapa e o horário em texto) continua legível.
 
 ## Créditos
 

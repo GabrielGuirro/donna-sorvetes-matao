@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/gambarino-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/estilo.css?v=20261227c">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=20261227d">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -28,8 +28,11 @@
     "name": "Donna Sorvetes - Matão/SP",
     "image": "https://donna-sorvetes-matao.pages.dev/assets/img/og-image.jpg",
     "url": "https://donna-sorvetes-matao.pages.dev/",
+    "alternateName": ["Sorvete Dio Madona", "Donna Sorvetes"],
+    "taxID": "2.367.081/0001-41",
     "telephone": "+55 16 3382-9742",
     "priceRange": "R$ 2,20 a R$ 95,00",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "42", "bestRating": "5" },
     "servesCuisine": "Sorvetes, Ituzinhos, picolés, potes e açaí",
     "address": {
       "@type": "PostalAddress",
@@ -693,46 +696,116 @@
       </div>
     </section>
 
-    <!-- 4. LOJA -->
+    <!-- 4. LOJA: endereço, horário do Google, mapa e avaliações -->
     <section class="loja" id="loja" aria-labelledby="loja-title">
-      <div class="wrap loja__grid">
-        <div class="loja__copy">
-          <h2 class="h2" id="loja-title">Onde fica a loja</h2>
-          <p class="loja__addr">Av. 15 de Novembro, 2337<br>Bairro Alto, Matão/SP</p>
-          <dl class="loja__facts">
-            <div><dt>Horário</dt><dd>Segunda a domingo, 10h às 19h</dd></div>
-            <div><dt>Telefone da loja</dt><dd><a href="tel:+551633829742">(16) 3382-9742</a></dd></div>
-            <div><dt>Valter</dt><dd><a href="tel:+5516996061982">(16) 99606-1982</a></dd></div>
-            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/donnasorvetesmatao/" target="_blank" rel="noopener">@donnasorvetesmatao</a></dd></div>
-          </dl>
-          <div class="loja__acts">
-            <a class="btn btn--amber" href="https://maps.app.goo.gl/KKvmyPhw8AE6N5hq7?g_st=ic" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
-            <a class="btn btn--tint" href="tel:+551633829742">Ligar para a loja</a>
+      <div class="wrap">
+        <div class="loja__grid">
+          <div class="loja__copy">
+            <h2 class="h2" id="loja-title">Onde fica a loja</h2>
+            <p class="loja__addr">Av. 15 de Novembro, 2337<br>Bairro Alto, Matão/SP</p>
+
+            <div class="hours" data-hours data-tz="America/Sao_Paulo" data-periods='[{"open":{"day":0,"hour":10,"minute":0},"close":{"day":0,"hour":19,"minute":0}},{"open":{"day":1,"hour":10,"minute":0},"close":{"day":1,"hour":19,"minute":0}},{"open":{"day":2,"hour":10,"minute":0},"close":{"day":2,"hour":19,"minute":0}},{"open":{"day":3,"hour":10,"minute":0},"close":{"day":3,"hour":19,"minute":0}},{"open":{"day":4,"hour":10,"minute":0},"close":{"day":4,"hour":19,"minute":0}},{"open":{"day":5,"hour":10,"minute":0},"close":{"day":5,"hour":19,"minute":0}},{"open":{"day":6,"hour":10,"minute":0},"close":{"day":6,"hour":19,"minute":0}}]'>
+              <div class="hours__head">
+                <h3 class="hours__title">Horário de funcionamento</h3>
+                <p class="hours__status" data-hours-status>Seg a dom, 10h às 19h</p>
+              </div>
+              <p class="hours__week">Segunda a domingo, das 10h às 19h</p>
+              <ul class="hours__list" role="list">
+                <li class="hours__row" data-day="1"><span class="hours__day">Segunda-feira</span><span class="hours__time">10:00 – 19:00</span></li>
+                <li class="hours__row" data-day="2"><span class="hours__day">Terça-feira</span><span class="hours__time">10:00 – 19:00</span></li>
+                <li class="hours__row" data-day="3"><span class="hours__day">Quarta-feira</span><span class="hours__time">10:00 – 19:00</span></li>
+                <li class="hours__row" data-day="4"><span class="hours__day">Quinta-feira</span><span class="hours__time">10:00 – 19:00</span></li>
+                <li class="hours__row" data-day="5"><span class="hours__day">Sexta-feira</span><span class="hours__time">10:00 – 19:00</span></li>
+                <li class="hours__row" data-day="6"><span class="hours__day">Sábado</span><span class="hours__time">10:00 – 19:00</span></li>
+                <li class="hours__row" data-day="0"><span class="hours__day">Domingo</span><span class="hours__time">10:00 – 19:00</span></li>
+              </ul>
+              <p class="hours__note">Horários do perfil da Donna no Google. Feriados podem alterar o funcionamento; confirme pelo telefone.</p>
+            </div>
+
+            <dl class="loja__facts">
+              <div><dt>Telefone da loja</dt><dd><a href="tel:+551633829742">(16) 3382-9742</a></dd></div>
+              <div><dt>Valter</dt><dd><a href="tel:+5516996061982">(16) 99606-1982</a></dd></div>
+              <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/donnasorvetesmatao/" target="_blank" rel="noopener">@donnasorvetesmatao</a></dd></div>
+            </dl>
+
+            <div class="loja__acts">
+              <a class="btn btn--amber" href="https://maps.app.goo.gl/KKvmyPhw8AE6N5hq7?g_st=ic" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
+              <a class="btn btn--tint" href="tel:+551633829742">Ligar para a loja</a>
+            </div>
           </div>
-          <p class="fine">Horário conforme o Google Maps; feriados e mudanças de horário podem variar, confirme pelo telefone. Endereço e valores conforme a tabela e o perfil da Donna.</p>
+
+          <div class="loja__mapcol reveal">
+            <div class="map">
+              <iframe class="map__frame" title="Mapa do Google com a localização da Donna Sorvetes na Av. 15 de Novembro, 2337, Matão/SP" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.2!2d-48.3591155!3d-21.5911464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b91fcad276d021%3A0xdf2eab762f508a63!2sSorvete%20Dio%20Madona!5e0!3m2!1spt-BR!2sbr!4v1766880000000!5m2!1spt-BR!2sbr" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <p class="map__note">O pin marca a loja na Av. 15 de Novembro, 2337. Arraste o mapa para explorar a região.</p>
+          </div>
         </div>
-        <aside class="panel loja__note reveal" aria-labelledby="nota-title">
-          <h3 class="panel__h" id="nota-title">Antes de sair de casa</h3>
-          <ul class="shelf" role="list">
-            <li><strong>Sabores e potes</strong><span>Os sabores e as combinações de 2 L, 3 L e 5 L variam por lote. Ligue e pergunte o que está pronto hoje.</span></li>
-            <li><strong>Preços</strong><span>Ituzinho R$ 2,75, picolé R$ 2,20, potes de R$ 40 a R$ 95. O açaí de 8,5 L é sob consulta.</span></li>
-            <li><strong>Retirada</strong><span>Combine pelo telefone e retire na Av. 15 de Novembro, 2337, no Bairro Alto.</span></li>
-          </ul>
-        </aside>
+
+        <!-- Avaliações do Google: o app.js monta os cartões a partir de assets/js/google-data.js -->
+        <div class="reviews" data-reviews hidden>
+          <header class="reviews__head">
+            <h3 class="reviews__title">O que os clientes dizem no Google</h3>
+          </header>
+          <div class="reviews__grid">
+            <div class="reviews__summary" data-reviews-summary></div>
+            <ul class="reviews__list" data-reviews-list role="list"></ul>
+          </div>
+        </div>
+        <noscript>
+          <p class="reviews__fallback">Nota <strong>4,7 de 5</strong> em <strong>42 avaliações</strong> no Google. Veja todas no <a href="https://maps.app.goo.gl/KKvmyPhw8AE6N5hq7?g_st=ic" target="_blank" rel="noopener">Google Maps</a>.</p>
+        </noscript>
       </div>
     </section>
   </main>
 
   <footer class="foot" aria-label="Rodapé">
     <div class="wrap">
-      <div class="foot__meta">
-        <p><strong>Donna Sorvetes · Matão/SP</strong>Av. 15 de Novembro, 2337 · Bairro Alto · <a href="tel:+551633829742">(16) 3382-9742</a></p>
-        <p><strong>Valores e imagens</strong>Preços conforme a tabela da Donna; confirme disponibilidade na loja. Fotos de produtos: <a href="https://www.instagram.com/donnasorvetesoficial/" target="_blank" rel="noopener">@donnasorvetesoficial</a>.</p>
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <a class="foot__logo" href="#inicio" aria-label="Donna Sorvetes, Matão/SP">
+            <span class="foot__logo-name">Donna</span>
+            <span class="foot__logo-sub">Sorvetes · Matão/SP</span>
+          </a>
+          <p class="foot__about">Ituzinhos, picolés, potes de sorvete e açaí feitos pela Donna. Av. 15 de Novembro, 2337, Bairro Alto, Matão/SP. Segunda a domingo, das 10h às 19h.</p>
+        </div>
+
+        <nav class="foot__col" aria-label="Cardápio">
+          <h2 class="foot__title">Cardápio</h2>
+          <ul class="foot__list" role="list">
+            <li><a href="#ituzinhos">Ituzinhos</a></li>
+            <li><a href="#picoles">Picolés e outros</a></li>
+            <li><a href="#potes">Potes e açaí</a></li>
+            <li><a href="#lista">Sua lista</a></li>
+          </ul>
+        </nav>
+
+        <div class="foot__col">
+          <h2 class="foot__title">Contato</h2>
+          <ul class="foot__list" role="list">
+            <li><a href="tel:+551633829742">(16) 3382-9742</a></li>
+            <li><a href="tel:+5516996061982">(16) 99606-1982 · Valter</a></li>
+            <li><a href="https://www.instagram.com/donnasorvetesmatao/" target="_blank" rel="noopener">@donnasorvetesmatao</a></li>
+            <li><a href="https://maps.app.goo.gl/KKvmyPhw8AE6N5hq7?g_st=ic" target="_blank" rel="noopener">Av. 15 de Novembro, 2337</a></li>
+          </ul>
+        </div>
+
+        <div class="foot__col foot__col--hours">
+          <h2 class="foot__title">Horário</h2>
+          <p class="foot__text">Segunda a domingo<br>das 10h às 19h</p>
+          <p class="foot__text foot__text--soft">Feriados podem alterar o horário.</p>
+        </div>
       </div>
-      <p class="foot__word" aria-hidden="true">Donna</p>
+
+      <div class="foot__bottom">
+        <p class="foot__legal">© <span data-year>2026</span> Donna Sorvetes · Matão/SP. Todos os direitos reservados.</p>
+        <p class="foot__legal">CNPJ 2.367.081/0001-41</p>
+        <p class="foot__legal foot__legal--credits">Fotos de produtos: <a href="https://www.instagram.com/donnasorvetesoficial/" target="_blank" rel="noopener">@donnasorvetesoficial</a>. Valores conforme a tabela da loja.</p>
+      </div>
     </div>
   </footer>
 
-  <script src="assets/js/app.js?v=20261227c" defer></script>
+  <script src="assets/js/google-data.js?v=20261227d" defer></script>
+  <script src="assets/js/app.js?v=20261227d" defer></script>
 </body>
 </html>
