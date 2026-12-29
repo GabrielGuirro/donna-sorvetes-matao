@@ -9,7 +9,7 @@
   var toArray = function (list) { return Array.prototype.slice.call(list); };
 
   /* ======================================================================
-     1. LISTA DE ITUZINHOS
+     1. LISTA DE ITUZINHOS (com quantidade por sabor)
      ====================================================================== */
   var addBtns = toArray(document.querySelectorAll('[data-add-sabor]'));
   var countEl = document.querySelector('[data-count]');
@@ -18,34 +18,191 @@
   var copyBtn = document.querySelector('[data-copy]');
   var clearBtn = document.querySelector('[data-clear]');
   var EMPTY_COUNT = 'Nenhum sabor escolhido ainda.';
-  var EMPTY_LIST = 'Os sabores que você marcar nos cartões aparecem aqui, prontos para copiar ou mostrar no celular.';
+  var EMPTY_LIST = 'Os sabores que você marcar nos cartões aparecem aqui. Ajuste a quantidade e copie para enviar ou mostrar no celular.';
+  var MAX_QTY = 99;
 
-  var isOn = function (btn) { return btn.getAttribute('aria-pressed') === 'true'; };
   var labelOf = function (btn) {
     return (btn.getAttribute('data-rotulo') || btn.getAttribute('data-add-sabor') || '').trim();
   };
-  var chosen = function () {
-    return addBtns.filter(isOn).map(labelOf);
+  var stepUnit = function (n) {
+    return n + (n === 1 ? ' ituzinho' : ' ituzinhos');
+  };
+
+  var entries = [];
+  var byKey = Object.create(null);
+
+  var applyEntry = function (e) {
+    var n = e.qty;
+    e.btn.setAttribute('aria-pressed', n > 0 ? 'true' : 'false');
+    e.btn.hidden = n > 0;
+    e.stepper.hidden = n === 0;
+    if (!n) return;
+    e.num.textContent = String(n);
+    e.plus.disabled = n >= MAX_QTY;
+    e.minus.setAttribute('aria-label', n === 1
+      ? 'Remover ' + e.label + ' da lista'
+      : 'Diminuir a quantidade de ' + e.label + ' na lista');
+    e.plus.setAttribute('aria-label', 'Aumentar a quantidade de ' + e.label + ' na lista');
+  };
+
+  var setQty = function (e, n) {
+    e.qty = Math.max(0, Math.min(MAX_QTY, n));
+    applyEntry(e);
+  };
+
+  var pickedItems = function () {
+    return entries.filter(function (e) { return e.qty > 0; });
+  };
+  var totalUnits = function (items) {
+    return items.reduce(function (sum, e) { return sum + e.qty; }, 0);
   };
   var setStatus = function (msg) {
     if (statusEl) statusEl.textContent = msg;
   };
+
+  /* cada cartão: o botão "+ Minha lista" dá lugar a um seletor − 1 + quando o sabor entra na lista */
+  addBtns.forEach(function (btn) {
+    var key = btn.getAttribute('data-add-sabor') || '';
+    var label = labelOf(btn);
+    var stepper = document.createElement('div');
+    stepper.className = 'chip-qty';
+    stepper.hidden = true;
+    stepper.setAttribute('role', 'group');
+    stepper.setAttribute('aria-label', 'Quantidade de ' + label + ' na lista');
+    var minus = document.createElement('button');
+    minus.type = 'button';
+    minus.className = 'chip-qty__btn';
+    minus.setAttribute('data-chip-minus', '');
+    minus.textContent = '−';
+    var num = document.createElement('span');
+    num.className = 'chip-qty__num';
+    num.setAttribute('data-chip-num', '');
+    num.textContent = '1';
+    var plus = document.createElement('button');
+    plus.type = 'button';
+    plus.className = 'chip-qty__btn';
+    plus.setAttribute('data-chip-plus', '');
+    plus.textContent = '+';
+    stepper.appendChild(minus);
+    stepper.appendChild(num);
+    stepper.appendChild(plus);
+    btn.parentNode.insertBefore(stepper, btn.nextSibling);
+
+    var entry = { key: key, label: label, qty: 0, btn: btn, stepper: stepper, minus: minus, num: num, plus: plus };
+    entries.push(entry);
+    byKey[key] = entry;
+
+    btn.addEventListener('click', function () {
+      setQty(entry, 1);
+      sync(false);
+      entry.plus.focus();
+    });
+    minus.addEventListener('click', function () {
+      var had = entry.qty;
+      setQty(entry, had - 1);
+      sync(false);
+      (had <= 1 ? entry.btn : entry.minus).focus();
+    });
+    plus.addEventListener('click', function () {
+      setQty(entry, entry.qty + 1);
+      sync(false);
+      (entry.plus.disabled ? entry.minus : entry.plus).focus();
+    });
+  });
+
   var sync = function (keepStatus) {
-    var items = chosen();
+    var items = pickedItems();
     var n = items.length;
+    var units = totalUnits(items);
     if (countEl) {
       countEl.textContent = n === 0
         ? EMPTY_COUNT
-        : (n === 1 ? '1 sabor escolhido.' : n + ' sabores escolhidos.');
+        : (n === 1 ? '1 sabor escolhido' : n + ' sabores escolhidos') +
+          (units > n ? ' · ' + stepUnit(units) + ' no total.' : '.');
     }
     if (listEl) {
-      listEl.textContent = n === 0 ? EMPTY_LIST : items.join(' · ');
+      listEl.textContent = '';
       listEl.classList.toggle('is-empty', n === 0);
+      if (n === 0) {
+        var empty = document.createElement('p');
+        empty.className = 'panel__empty';
+        empty.textContent = EMPTY_LIST;
+        listEl.appendChild(empty);
+      } else {
+        var ul = document.createElement('ul');
+        ul.className = 'plist';
+        ul.setAttribute('role', 'list');
+        items.forEach(function (e) {
+          var li = document.createElement('li');
+          li.className = 'plist__row';
+          li.setAttribute('data-key', e.key);
+          var name = document.createElement('span');
+          name.className = 'plist__name';
+          name.textContent = e.label;
+          var qtyBox = document.createElement('span');
+          qtyBox.className = 'qty';
+          qtyBox.setAttribute('role', 'group');
+          qtyBox.setAttribute('aria-label', 'Quantidade de ' + e.label);
+          var minus = document.createElement('button');
+          minus.type = 'button';
+          minus.className = 'qty__btn';
+          minus.setAttribute('data-list-minus', '');
+          minus.setAttribute('aria-label', e.qty === 1
+            ? 'Remover ' + e.label + ' da lista'
+            : 'Diminuir a quantidade de ' + e.label + ' na lista');
+          minus.textContent = '−';
+          var num = document.createElement('span');
+          num.className = 'qty__num';
+          num.textContent = String(e.qty);
+          var plus = document.createElement('button');
+          plus.type = 'button';
+          plus.className = 'qty__btn';
+          plus.setAttribute('data-list-plus', '');
+          plus.setAttribute('aria-label', 'Aumentar a quantidade de ' + e.label + ' na lista');
+          plus.disabled = e.qty >= MAX_QTY;
+          plus.textContent = '+';
+          qtyBox.appendChild(minus);
+          qtyBox.appendChild(num);
+          qtyBox.appendChild(plus);
+          li.appendChild(name);
+          li.appendChild(qtyBox);
+          ul.appendChild(li);
+        });
+        listEl.appendChild(ul);
+      }
     }
     if (copyBtn) copyBtn.disabled = n === 0;
     if (clearBtn) clearBtn.disabled = n === 0;
     if (!keepStatus) setStatus('');
   };
+
+  /* quantidade ajustada dentro do painel "Sua lista" */
+  if (listEl) {
+    listEl.addEventListener('click', function (ev) {
+      var target = ev.target;
+      var btn = target && target.closest ? target.closest('button') : null;
+      if (!btn || !listEl.contains(btn)) return;
+      var isPlus = btn.hasAttribute('data-list-plus');
+      var isMinus = btn.hasAttribute('data-list-minus');
+      if (!isPlus && !isMinus) return;
+      var row = btn.closest('.plist__row');
+      var e = row ? byKey[row.getAttribute('data-key')] : null;
+      if (!e) return;
+      setQty(e, e.qty + (isPlus ? 1 : -1));
+      sync(false);
+      /* devolve o foco ao mesmo controle (ou ao primeiro que sobrou, se o sabor saiu da lista) */
+      var rows = listEl.querySelectorAll('.plist__row');
+      var next = null;
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].getAttribute('data-key') === e.key) {
+          next = rows[i].querySelector(isPlus ? '[data-list-plus]' : '[data-list-minus]');
+          break;
+        }
+      }
+      if (!next && rows.length) next = rows[0].querySelector('[data-list-minus]');
+      if (next) next.focus();
+    });
+  }
 
   var legacyCopy = function (text) {
     try {
@@ -65,18 +222,13 @@
     }
   };
 
-  addBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      btn.setAttribute('aria-pressed', isOn(btn) ? 'false' : 'true');
-      sync(false);
-    });
-  });
-
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
-      var items = chosen();
+      var items = pickedItems();
       if (!items.length) return;
-      var text = 'Minha lista de Ituzinhos na Donna: ' + items.join(', ') + '.';
+      var units = totalUnits(items);
+      var text = 'Minha lista de Ituzinhos na Donna (' + stepUnit(units) + '): ' +
+        items.map(function (e) { return e.qty + 'x ' + e.label; }).join(', ') + '.';
       var selectList = function () {
         try {
           var range = document.createRange();
@@ -104,7 +256,7 @@
 
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {
-      addBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      entries.forEach(function (e) { setQty(e, 0); });
       sync(true);
       setStatus('Lista limpa.');
     });

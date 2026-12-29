@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/gambarino-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/estilo.css?v=20261228g">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=20261228i">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -98,10 +98,7 @@
     <!-- 2. CARDÁPIO -->
     <section class="menu" id="cardapio" aria-labelledby="cardapio-title">
       <div class="wrap">
-        <header class="menu__head">
-          <h2 class="h2" id="cardapio-title">Cardápio</h2>
-          <p>Valores conforme a tabela da Donna. Os sabores variam por lote: confirme o que está no freezer hoje antes de sair de casa.</p>
-        </header>
+        <h2 class="h2" id="cardapio-title">Cardápio</h2>
         <nav class="jump" aria-label="Ir para uma categoria">
           <a href="#ituzinhos">Ituzinhos</a>
           <a href="#picoles">Picolés e outros</a>
@@ -115,7 +112,7 @@
             <h3 class="group__title" id="ituzinhos-title">Ituzinhos</h3>
             <p class="group__price"><strong>R$ 2,75</strong> cada</p>
           </header>
-          <p class="group__lead">Picolés de 66 g em 27 sabores, todos em cartão. Onde não há foto oficial, o cartão usa a imagem padrão. Toque em “+ Minha lista” para anotar os que você quer provar.</p>
+          <p class="group__lead">Picolés de 66 g em 27 sabores, todos em cartão. Onde não há foto oficial, o cartão usa a imagem padrão. Toque em “+ Minha lista” para anotar os que você quer provar e ajustar a quantidade.</p>
           <h4 class="cards__group">Recheados <span>15 sabores</span></h4>
           <ul class="cards" role="list">
             <li class="card reveal">
@@ -676,13 +673,15 @@
       <div class="wrap builder__grid">
         <header class="builder__head">
           <h2 class="h2" id="lista-title">Sua lista de Ituzinhos</h2>
-          <p>Cada cartão de Ituzinho tem o botão “+ Minha lista”. Os sabores que você marcar aparecem aqui, prontos para copiar e enviar ou para mostrar na loja. A lista não é um pedido: ela não reserva sabores e não tem valor.</p>
+          <p>Cada cartão de Ituzinho tem o botão “+ Minha lista”. Depois de marcar, ajuste a quantidade de cada sabor no cartão ou aqui na lista, e copie o resumo para enviar ou mostrar na loja. A lista não é um pedido: ela não reserva sabores e não tem valor.</p>
         </header>
 
         <aside class="panel builder__panel reveal" aria-labelledby="sua-lista">
           <h3 class="panel__h" id="sua-lista">Sua lista</h3>
           <p class="panel__count" data-count aria-live="polite">Nenhum sabor escolhido ainda.</p>
-          <p class="panel__list is-empty" data-list>Os sabores que você marcar nos cartões aparecem aqui, prontos para copiar ou mostrar no celular.</p>
+          <div class="panel__list is-empty" data-list>
+            <p class="panel__empty">Os sabores que você marcar nos cartões aparecem aqui. Ajuste a quantidade e copie para enviar ou mostrar no celular.</p>
+          </div>
           <div class="acts">
             <button class="btn btn--ink" type="button" data-copy disabled>Copiar lista</button>
             <button class="btn btn--white" type="button" data-clear disabled>Limpar</button>
@@ -836,7 +835,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/google-data.js?v=20261228g" defer></script>
-  <script src="assets/js/app.js?v=20261228g" defer></script>
+  <script src="assets/js/google-data.js?v=20261228i" defer></script>
+  <script src="assets/js/app.js?v=20261228i" defer></script>
 </body>
 </html>
