@@ -344,7 +344,7 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--soft);
 }
 
-/* ---------- cartões de sabor: todos os Ituzinhos e Picolés ---------- */
+/* ---------- cartões de produto: Ituzinhos, picolés, potes e açaí ---------- */
 .cards {
   --cols: 4;
   --cgap: var(--gap);
@@ -356,16 +356,20 @@ ul, ol { padding: 0; list-style: none; }
   padding-top: calc(var(--cardw) * 0.16 + 12px);
   align-items: stretch;
 }
-/* subtítulo do grupo (Recheados, Sem recheio, Frutas / águas, Picolés, Outros):
+/* subtítulo do grupo (Recheados, Sem recheio, Picolés, Outros, Pote 5 L, Açaí...):
    fica sempre acima da grade, nunca dentro de uma célula */
 .cards__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
   margin-top: clamp(24px, 3vw, 38px);
   font: 600 var(--fs-lg)/1.2 var(--sans);
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 .cards__group span {
-  margin-left: 6px;
   font: 500 var(--fs-sm)/1.2 var(--sans);
   letter-spacing: 0;
   color: var(--soft);
@@ -412,6 +416,8 @@ ul, ol { padding: 0; list-style: none; }
   pointer-events: none;
   transition: transform .45s var(--ease);
 }
+/* potes sao largos: cabem dentro do cartao sem invadir a margem da pagina */
+#potes .card__img { max-width: 96%; }
 .card__body {
   flex: 1 1 auto;
   display: flex;
@@ -434,7 +440,6 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--soft);
   text-wrap: balance;
 }
-.card--plain .card__desc { margin-bottom: 0; }
 .chip-add {
   -webkit-appearance: none;
   appearance: none;
@@ -501,76 +506,6 @@ ul, ol { padding: 0; list-style: none; }
   text-align: center;
   font: 600 var(--fs-sm)/1 var(--sans);
   font-variant-numeric: tabular-nums;
-}
-
-/* ---------- painéis ---------- */
-.panel {
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: clamp(20px, 2.4vw, 30px);
-}
-.panel__h {
-  font: 600 var(--fs-lg)/1.2 var(--sans);
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-.panel__h--gap { margin-top: 26px; }
-.panel__h .count {
-  margin-left: 6px;
-  font: 500 var(--fs-sm)/1 var(--sans);
-  color: var(--soft);
-}
-
-.shelf li {
-  padding: 5px 0;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-  color: var(--ink);
-}
-.shelf strong { font-weight: 600; }
-.shelf span { color: var(--soft); }
-
-/* potes: palco + painel de preços */
-.potes__top {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--gap);
-  align-items: stretch;
-  margin-top: 20px;
-  padding-top: 30px;
-}
-.potes__top .stage { height: 100%; min-height: 320px; }
-
-.stage--berry { background: var(--berry); }
-.stage--potes .s-flocos { left: 25%; width: 52%; height: auto; bottom: -2%; z-index: 2; }
-.stage--potes .s-zero { left: 75%; width: 52%; height: auto; bottom: -2%; z-index: 2; }
-.stage--potes .s-acai { left: 50%; height: 102%; z-index: 1; }
-
-.rows li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-  font-size: var(--fs-md);
-  line-height: 1.35;
-}
-.rows strong { font-weight: 500; color: var(--ink); }
-.rows span { font-weight: 700; color: var(--berry); white-space: nowrap; }
-.rows .is-soon { font-weight: 600; color: var(--soft); }
-
-.combos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 44px);
-  margin-top: var(--gap);
-}
-.combos li { padding: 5px 0; }
-.combos strong {
-  display: inline-block;
-  min-width: 34px;
-  font-weight: 700;
-  color: var(--berry);
 }
 
 /* ==========================================================================
@@ -1394,9 +1329,6 @@ a.ccard:hover .ccard__go { transform: translate(2px, -2px); color: var(--berry);
   .hero__copy { max-width: 640px; }
   .hero__art { max-width: 560px; width: 100%; margin-inline: auto; }
 
-  .potes__top { grid-template-columns: minmax(0, 1fr); }
-  .potes__top .stage { min-height: 0; aspect-ratio: 1 / 0.82; height: auto; }
-
   .loja__grid { grid-template-columns: minmax(0, 1fr); }
   .map { flex: none; min-height: 0; aspect-ratio: 16 / 8; }
   .reviews__grid { grid-template-columns: minmax(0, 1fr); }
@@ -1429,9 +1361,6 @@ a.ccard:hover .ccard__go { transform: translate(2px, -2px); color: var(--berry);
   .menu { padding-top: 32px; padding-bottom: 32px; }
   .group { margin-top: 30px; }
   .loja { padding-top: 36px; padding-bottom: 36px; }
-  .shelf li { padding: 4px 0; line-height: 1.4; }
-  .rows li { padding: 8px 0; }
-  .potes__top .stage { aspect-ratio: 1 / 0.52; }
   .hero__facts { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 18px; }
   .hero__facts div:nth-child(2),
   .hero__facts div:nth-child(3) { display: none; }
@@ -1462,12 +1391,6 @@ a.ccard:hover .ccard__go { transform: translate(2px, -2px); color: var(--berry);
   .drawer__body { padding: 4px 16px 14px 20px; }
   .drawer__foot { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); }
 
-  .combos { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 20px 18px; }
-  .combos__col + .combos__col { margin-top: 14px; }
-  .combos li { padding: 4px 0; line-height: 1.38; }
-  .combos .shelf { columns: 2; column-gap: 16px; }
-  .combos .shelf li { break-inside: avoid; }
-
   .loja__lead { margin-top: 10px; }
   .ccards { gap: 8px; margin-top: 16px; }
   .ccard,
@@ -1493,10 +1416,7 @@ a.ccard:hover .ccard__go { transform: translate(2px, -2px); color: var(--berry);
   .foot__list li + li { margin-top: 6px; }
   .foot__bottom { flex-direction: column; gap: 4px; margin-top: 18px; }
 
-  .jump { margin-top: 18px; }
-  .combos__col + .combos__col { margin-top: 10px; }
-  .combos li { padding: 2px 0; }
-}
+  .jump { margin-top: 18px; }}
 
 @media (max-width: 420px) {
   .brand__sub { display: none; }

@@ -1,5 +1,6 @@
 /* Donna Sorvetes · Matão/SP — interações
-   Lista de Ituzinhos (botões "+ Minha lista" dos cartões, quantidade e gaveta flutuante) e reveals por seção. */
+   Lista (Ituzinhos, picolés, potes e açaí: botões "+ Minha lista", quantidade, total e gaveta flutuante),
+   horário de funcionamento, avaliações do Google, ano do rodapé e reveals por seção. */
 (function () {
   'use strict';
 
@@ -9,7 +10,7 @@
   var toArray = function (list) { return Array.prototype.slice.call(list); };
 
   /* ======================================================================
-     1. LISTA DE ITUZINHOS (com quantidade) + BOTÃO FLUTUANTE / GAVETA
+     1. LISTA (Ituzinhos, picolés, potes e açaí) + BOTÃO FLUTUANTE / GAVETA
      ====================================================================== */
   var addBtns = toArray(document.querySelectorAll('[data-add-sabor]'));
   var countEl = document.querySelector('[data-count]');
@@ -24,15 +25,15 @@
   var drawerEl = document.querySelector('[data-drawer]');
   var totalRowEl = document.querySelector('[data-totalrow]');
   var totalEl = document.querySelector('[data-total]');
-  var EMPTY_COUNT = 'Nenhum sabor escolhido ainda.';
+  var EMPTY_COUNT = 'Nenhum item escolhido ainda.';
   var MAX_QTY = 99;
   var STORE_KEY = 'donna-lista-v1';
 
   var labelOf = function (btn) {
     return (btn.getAttribute('data-rotulo') || btn.getAttribute('data-add-sabor') || '').trim();
   };
-  var stepUnit = function (n) {
-    return n + (n === 1 ? ' ituzinho' : ' ituzinhos');
+  var unitsText = function (n) {
+    return n + (n === 1 ? ' unidade' : ' unidades');
   };
   var brl = function (cents) {
     var reais = Math.floor(cents / 100);
@@ -75,7 +76,7 @@
   var totalUnits = function (items) {
     return items.reduce(function (sum, e) { return sum + e.qty; }, 0);
   };
-  /* o valor de cada sabor vem do selo de preço do próprio cartão (ex.: "R$ 2,75") */
+  /* o valor de cada item vem do selo de preço do próprio cartão (ex.: "R$ 2,75", "R$ 80,00") */
   var totalCents = function (items) {
     return items.reduce(function (sum, e) { return sum + e.price * e.qty; }, 0);
   };
@@ -105,7 +106,7 @@
     } catch (err) { /* sem armazenamento: a lista vale só para esta visita */ }
   };
 
-  /* cada cartão: o botão "+ Minha lista" dá lugar a um seletor − 1 + quando o sabor entra na lista */
+  /* cada cartão: o botão "+ Minha lista" dá lugar a um seletor − 1 + quando o item entra na lista */
   addBtns.forEach(function (btn) {
     var key = btn.getAttribute('data-add-sabor') || '';
     var label = labelOf(btn);
@@ -169,8 +170,8 @@
     if (countEl) {
       countEl.textContent = n === 0
         ? EMPTY_COUNT
-        : (n === 1 ? '1 sabor escolhido' : n + ' sabores escolhidos') +
-          (units > n ? ' · ' + stepUnit(units) + ' no total.' : '.');
+        : (n === 1 ? '1 item escolhido' : n + ' itens escolhidos') +
+          (units > n ? ' · ' + unitsText(units) + ' no total.' : '.');
     }
     if (totalRowEl) totalRowEl.hidden = n === 0;
     if (totalEl) totalEl.textContent = brl(total);
@@ -181,7 +182,7 @@
     if (fabBtn) {
       fabBtn.setAttribute('aria-label', units === 0
         ? 'Abrir sua lista'
-        : 'Abrir sua lista (' + stepUnit(units) + (n > 1 ? ' em ' + n + ' sabores' : '') + ')');
+        : 'Abrir sua lista (' + unitsText(units) + (n > 1 ? ' em ' + n + ' itens' : '') + ')');
     }
     if (listEl) {
       listEl.textContent = '';
@@ -281,7 +282,7 @@
       if (!e) return;
       setQty(e, isRemove ? 0 : e.qty + (isPlus ? 1 : -1));
       sync(false);
-      /* devolve o foco ao mesmo controle (ou ao primeiro que sobrou, se o sabor saiu da lista) */
+      /* devolve o foco ao mesmo controle (ou ao primeiro que sobrou, se o item saiu da lista) */
       var rows = listEl.querySelectorAll('.ditem');
       var next = null;
       if (!isRemove && e.qty > 0) {
@@ -322,13 +323,13 @@
       if (!items.length) return;
       var units = totalUnits(items);
       var total = totalCents(items);
-      var text = 'Minha lista de Ituzinhos na Donna (' + stepUnit(units) + '): ' +
+      var text = 'Minha lista na Donna Sorvetes (' + unitsText(units) + '): ' +
         items.map(function (e) { return e.qty + 'x ' + e.label; }).join(', ') +
         (total > 0 ? '. Total: ' + brl(total) + '.' : '.');
       var done = function (ok) {
         setStatus(ok
           ? 'Lista copiada. Confirme sabores e valores com a loja.'
-          : 'Não deu para copiar sozinho. Confira a lista e anote os sabores.');
+          : 'Não deu para copiar sozinho. Confira a lista e anote os itens.');
       };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
