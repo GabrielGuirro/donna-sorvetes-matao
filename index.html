@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/gambarino-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/estilo.css?v=20261228i">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=20261228j">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -60,7 +60,6 @@
         <a href="#ituzinhos">Ituzinhos</a>
         <a href="#picoles">Picolés</a>
         <a href="#potes">Potes e açaí</a>
-        <a href="#lista">Sua lista</a>
         <a href="#loja">Loja</a>
       </nav>
       <a class="btn btn--ink btn--sm top__call" href="tel:+551633829742">Ligar<span class="top__num"> (16) 3382-9742</span></a>
@@ -103,7 +102,6 @@
           <a href="#ituzinhos">Ituzinhos</a>
           <a href="#picoles">Picolés e outros</a>
           <a href="#potes">Potes e açaí</a>
-          <a href="#lista">Sua lista</a>
         </nav>
 
         <!-- 2.1 ITUZINHOS: todos os 27 sabores em cartões -->
@@ -113,6 +111,7 @@
             <p class="group__price"><strong>R$ 2,75</strong> cada</p>
           </header>
           <p class="group__lead">Picolés de 66 g em 27 sabores, todos em cartão. Onde não há foto oficial, o cartão usa a imagem padrão. Toque em “+ Minha lista” para anotar os que você quer provar e ajustar a quantidade.</p>
+          <noscript><p class="group__lead">Com o JavaScript desativado a lista não é montada: anote os sabores e ligue para (16) 3382-9742.</p></noscript>
           <h4 class="cards__group">Recheados <span>15 sabores</span></h4>
           <ul class="cards" role="list">
             <li class="card reveal">
@@ -668,33 +667,7 @@
       </div>
     </section>
 
-    <!-- 3. SUA LISTA (coisa viva): montada pelos botões "+ Minha lista" dos cartões -->
-    <section class="builder" id="lista" aria-labelledby="lista-title">
-      <div class="wrap builder__grid">
-        <header class="builder__head">
-          <h2 class="h2" id="lista-title">Sua lista de Ituzinhos</h2>
-          <p>Cada cartão de Ituzinho tem o botão “+ Minha lista”. Depois de marcar, ajuste a quantidade de cada sabor no cartão ou aqui na lista, e copie o resumo para enviar ou mostrar na loja. A lista não é um pedido: ela não reserva sabores e não tem valor.</p>
-        </header>
-
-        <aside class="panel builder__panel reveal" aria-labelledby="sua-lista">
-          <h3 class="panel__h" id="sua-lista">Sua lista</h3>
-          <p class="panel__count" data-count aria-live="polite">Nenhum sabor escolhido ainda.</p>
-          <div class="panel__list is-empty" data-list>
-            <p class="panel__empty">Os sabores que você marcar nos cartões aparecem aqui. Ajuste a quantidade e copie para enviar ou mostrar no celular.</p>
-          </div>
-          <div class="acts">
-            <button class="btn btn--ink" type="button" data-copy disabled>Copiar lista</button>
-            <button class="btn btn--white" type="button" data-clear disabled>Limpar</button>
-            <a class="btn btn--berry acts__call" href="tel:+551633829742">Ligar para a loja</a>
-          </div>
-          <p class="status" data-status role="status" aria-live="polite"></p>
-          <noscript><p class="panel__fine">Com o JavaScript desativado a lista não é montada aqui: anote os sabores e ligue para (16) 3382-9742.</p></noscript>
-          <p class="panel__fine">Confirme sabores, valores e disponibilidade com a loja antes de sair de casa.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 4. LOJA: endereço, horário do Google, mapa e avaliações -->
+    <!-- 3. LOJA: endereço, horário do Google, mapa e avaliações -->
     <section class="loja" id="loja" aria-labelledby="loja-title">
       <div class="wrap">
         <div class="loja__grid">
@@ -806,7 +779,6 @@
             <li><a href="#ituzinhos">Ituzinhos</a></li>
             <li><a href="#picoles">Picolés e outros</a></li>
             <li><a href="#potes">Potes e açaí</a></li>
-            <li><a href="#lista">Sua lista</a></li>
           </ul>
         </nav>
 
@@ -835,7 +807,45 @@
     </div>
   </footer>
 
-  <script src="assets/js/google-data.js?v=20261228i" defer></script>
-  <script src="assets/js/app.js?v=20261228i" defer></script>
+  <!-- Lista flutuante: botão fixo + gaveta com os sabores escolhidos (tipo carrinho, mas "Sua lista") -->
+  <button class="list-fab" type="button" data-list-open aria-haspopup="dialog" aria-controls="lista-drawer" aria-label="Abrir sua lista">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="list-fab__label">Lista</span>
+    <span class="list-fab__badge" data-list-badge aria-hidden="true" hidden><span data-list-badge-num>0</span></span>
+  </button>
+
+  <div class="drawer" id="lista-drawer" data-drawer hidden>
+    <div class="drawer__backdrop" data-drawer-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="lista-title" tabindex="-1">
+      <header class="drawer__head">
+        <h2 class="drawer__title" id="lista-title">Sua lista</h2>
+        <button class="drawer__close" type="button" data-drawer-close aria-label="Fechar sua lista">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="drawer__body">
+        <div class="drawer__empty" data-drawer-empty>
+          <p class="drawer__empty-title">Sua lista está vazia</p>
+          <p>Toque em “+ Minha lista” nos cartões de Ituzinho para anotar os sabores e a quantidade que você quer.</p>
+        </div>
+        <ul class="dlist" data-list role="list" aria-label="Sabores na sua lista" hidden></ul>
+      </div>
+      <footer class="drawer__foot">
+        <p class="drawer__sum" data-count aria-live="polite">Nenhum sabor escolhido ainda.</p>
+        <p class="drawer__status" data-status role="status" aria-live="polite"></p>
+        <div class="drawer__acts">
+          <div class="drawer__links">
+            <button class="drawer__link" type="button" data-clear disabled>Limpar</button>
+            <a class="drawer__link" href="tel:+551633829742">Ligar para a loja</a>
+          </div>
+          <button class="btn btn--berry drawer__copy" type="button" data-copy disabled>Copiar lista</button>
+        </div>
+        <p class="drawer__fine">A lista não é um pedido: não reserva sabores e não tem valor. Confirme sabores, valores e disponibilidade com a loja.</p>
+      </footer>
+    </aside>
+  </div>
+
+  <script src="assets/js/google-data.js?v=20261228j" defer></script>
+  <script src="assets/js/app.js?v=20261228j" defer></script>
 </body>
 </html>

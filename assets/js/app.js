@@ -1,5 +1,5 @@
 /* Donna Sorvetes · Matão/SP — interações
-   Lista de Ituzinhos (botões "+ Minha lista" dos cartões + copiar/limpar) e reveals por seção. */
+   Lista de Ituzinhos (botões "+ Minha lista" dos cartões, quantidade e gaveta flutuante) e reveals por seção. */
 (function () {
   'use strict';
 
@@ -9,16 +9,20 @@
   var toArray = function (list) { return Array.prototype.slice.call(list); };
 
   /* ======================================================================
-     1. LISTA DE ITUZINHOS (com quantidade por sabor)
+     1. LISTA DE ITUZINHOS (com quantidade) + BOTÃO FLUTUANTE / GAVETA
      ====================================================================== */
   var addBtns = toArray(document.querySelectorAll('[data-add-sabor]'));
   var countEl = document.querySelector('[data-count]');
   var listEl = document.querySelector('[data-list]');
+  var emptyEl = document.querySelector('[data-drawer-empty]');
   var statusEl = document.querySelector('[data-status]');
   var copyBtn = document.querySelector('[data-copy]');
   var clearBtn = document.querySelector('[data-clear]');
+  var badgeEl = document.querySelector('[data-list-badge]');
+  var badgeNum = document.querySelector('[data-list-badge-num]');
+  var fabBtn = document.querySelector('[data-list-open]');
+  var drawerEl = document.querySelector('[data-drawer]');
   var EMPTY_COUNT = 'Nenhum sabor escolhido ainda.';
-  var EMPTY_LIST = 'Os sabores que você marcar nos cartões aparecem aqui. Ajuste a quantidade e copie para enviar ou mostrar no celular.';
   var MAX_QTY = 99;
 
   var labelOf = function (btn) {
@@ -64,6 +68,9 @@
   addBtns.forEach(function (btn) {
     var key = btn.getAttribute('data-add-sabor') || '';
     var label = labelOf(btn);
+    var card = btn.closest ? btn.closest('.card') : null;
+    var img = card ? card.querySelector('.card__img') : null;
+    var thumb = img ? (img.getAttribute('src') || '') : '';
     var stepper = document.createElement('div');
     stepper.className = 'chip-qty';
     stepper.hidden = true;
@@ -88,7 +95,7 @@
     stepper.appendChild(plus);
     btn.parentNode.insertBefore(stepper, btn.nextSibling);
 
-    var entry = { key: key, label: label, qty: 0, btn: btn, stepper: stepper, minus: minus, num: num, plus: plus };
+    var entry = { key: key, label: label, thumb: thumb, qty: 0, btn: btn, stepper: stepper, minus: minus, num: num, plus: plus };
     entries.push(entry);
     byKey[key] = entry;
 
@@ -120,63 +127,80 @@
         : (n === 1 ? '1 sabor escolhido' : n + ' sabores escolhidos') +
           (units > n ? ' · ' + stepUnit(units) + ' no total.' : '.');
     }
+    if (badgeEl && badgeNum) {
+      badgeNum.textContent = String(units);
+      badgeEl.hidden = units === 0;
+    }
+    if (fabBtn) {
+      fabBtn.setAttribute('aria-label', units === 0
+        ? 'Abrir sua lista'
+        : 'Abrir sua lista (' + stepUnit(units) + (n > 1 ? ' em ' + n + ' sabores' : '') + ')');
+    }
     if (listEl) {
       listEl.textContent = '';
-      listEl.classList.toggle('is-empty', n === 0);
-      if (n === 0) {
-        var empty = document.createElement('p');
-        empty.className = 'panel__empty';
-        empty.textContent = EMPTY_LIST;
-        listEl.appendChild(empty);
-      } else {
-        var ul = document.createElement('ul');
-        ul.className = 'plist';
-        ul.setAttribute('role', 'list');
-        items.forEach(function (e) {
-          var li = document.createElement('li');
-          li.className = 'plist__row';
-          li.setAttribute('data-key', e.key);
-          var name = document.createElement('span');
-          name.className = 'plist__name';
-          name.textContent = e.label;
-          var qtyBox = document.createElement('span');
-          qtyBox.className = 'qty';
-          qtyBox.setAttribute('role', 'group');
-          qtyBox.setAttribute('aria-label', 'Quantidade de ' + e.label);
-          var minus = document.createElement('button');
-          minus.type = 'button';
-          minus.className = 'qty__btn';
-          minus.setAttribute('data-list-minus', '');
-          minus.setAttribute('aria-label', e.qty === 1
-            ? 'Remover ' + e.label + ' da lista'
-            : 'Diminuir a quantidade de ' + e.label + ' na lista');
-          minus.textContent = '−';
-          var num = document.createElement('span');
-          num.className = 'qty__num';
-          num.textContent = String(e.qty);
-          var plus = document.createElement('button');
-          plus.type = 'button';
-          plus.className = 'qty__btn';
-          plus.setAttribute('data-list-plus', '');
-          plus.setAttribute('aria-label', 'Aumentar a quantidade de ' + e.label + ' na lista');
-          plus.disabled = e.qty >= MAX_QTY;
-          plus.textContent = '+';
-          qtyBox.appendChild(minus);
-          qtyBox.appendChild(num);
-          qtyBox.appendChild(plus);
-          li.appendChild(name);
-          li.appendChild(qtyBox);
-          ul.appendChild(li);
-        });
-        listEl.appendChild(ul);
-      }
+      listEl.hidden = n === 0;
+      items.forEach(function (e) {
+        var li = document.createElement('li');
+        li.className = 'ditem';
+        li.setAttribute('data-key', e.key);
+        var thumb = document.createElement('span');
+        thumb.className = 'ditem__thumb';
+        thumb.setAttribute('aria-hidden', 'true');
+        if (e.thumb) thumb.style.backgroundImage = 'url("' + e.thumb.replace(/"/g, '%22') + '")';
+        var main = document.createElement('div');
+        main.className = 'ditem__main';
+        var top = document.createElement('div');
+        top.className = 'ditem__top';
+        var name = document.createElement('p');
+        name.className = 'ditem__name';
+        name.textContent = e.label;
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'ditem__remove';
+        remove.setAttribute('data-list-remove', '');
+        remove.setAttribute('aria-label', 'Remover ' + e.label + ' da lista');
+        remove.textContent = '×';
+        top.appendChild(name);
+        top.appendChild(remove);
+        var qtyBox = document.createElement('span');
+        qtyBox.className = 'qty';
+        qtyBox.setAttribute('role', 'group');
+        qtyBox.setAttribute('aria-label', 'Quantidade de ' + e.label);
+        var minus = document.createElement('button');
+        minus.type = 'button';
+        minus.className = 'qty__btn';
+        minus.setAttribute('data-list-minus', '');
+        minus.setAttribute('aria-label', e.qty === 1
+          ? 'Remover ' + e.label + ' da lista'
+          : 'Diminuir a quantidade de ' + e.label + ' na lista');
+        minus.textContent = '−';
+        var num = document.createElement('span');
+        num.className = 'qty__num';
+        num.textContent = String(e.qty);
+        var plus = document.createElement('button');
+        plus.type = 'button';
+        plus.className = 'qty__btn';
+        plus.setAttribute('data-list-plus', '');
+        plus.setAttribute('aria-label', 'Aumentar a quantidade de ' + e.label + ' na lista');
+        plus.disabled = e.qty >= MAX_QTY;
+        plus.textContent = '+';
+        qtyBox.appendChild(minus);
+        qtyBox.appendChild(num);
+        qtyBox.appendChild(plus);
+        main.appendChild(top);
+        main.appendChild(qtyBox);
+        li.appendChild(thumb);
+        li.appendChild(main);
+        listEl.appendChild(li);
+      });
     }
+    if (emptyEl) emptyEl.hidden = n > 0;
     if (copyBtn) copyBtn.disabled = n === 0;
     if (clearBtn) clearBtn.disabled = n === 0;
     if (!keepStatus) setStatus('');
   };
 
-  /* quantidade ajustada dentro do painel "Sua lista" */
+  /* quantidade e remoção dentro da gaveta "Sua lista" */
   if (listEl) {
     listEl.addEventListener('click', function (ev) {
       var target = ev.target;
@@ -184,22 +208,26 @@
       if (!btn || !listEl.contains(btn)) return;
       var isPlus = btn.hasAttribute('data-list-plus');
       var isMinus = btn.hasAttribute('data-list-minus');
-      if (!isPlus && !isMinus) return;
-      var row = btn.closest('.plist__row');
+      var isRemove = btn.hasAttribute('data-list-remove');
+      if (!isPlus && !isMinus && !isRemove) return;
+      var row = btn.closest('.ditem');
       var e = row ? byKey[row.getAttribute('data-key')] : null;
       if (!e) return;
-      setQty(e, e.qty + (isPlus ? 1 : -1));
+      setQty(e, isRemove ? 0 : e.qty + (isPlus ? 1 : -1));
       sync(false);
       /* devolve o foco ao mesmo controle (ou ao primeiro que sobrou, se o sabor saiu da lista) */
-      var rows = listEl.querySelectorAll('.plist__row');
+      var rows = listEl.querySelectorAll('.ditem');
       var next = null;
-      for (var i = 0; i < rows.length; i++) {
-        if (rows[i].getAttribute('data-key') === e.key) {
-          next = rows[i].querySelector(isPlus ? '[data-list-plus]' : '[data-list-minus]');
-          break;
+      if (!isRemove && e.qty > 0) {
+        for (var i = 0; i < rows.length; i++) {
+          if (rows[i].getAttribute('data-key') === e.key) {
+            next = rows[i].querySelector(isPlus ? '[data-list-plus]' : '[data-list-minus]');
+            break;
+          }
         }
       }
       if (!next && rows.length) next = rows[0].querySelector('[data-list-minus]');
+      if (!next && drawerEl) next = drawerEl.querySelector('.drawer__close');
       if (next) next.focus();
     });
   }
@@ -229,22 +257,10 @@
       var units = totalUnits(items);
       var text = 'Minha lista de Ituzinhos na Donna (' + stepUnit(units) + '): ' +
         items.map(function (e) { return e.qty + 'x ' + e.label; }).join(', ') + '.';
-      var selectList = function () {
-        try {
-          var range = document.createRange();
-          range.selectNodeContents(listEl);
-          var sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-        } catch (err) { /* seleção é só um extra */ }
-      };
       var done = function (ok) {
-        if (ok) {
-          setStatus('Lista copiada. Confirme sabores e valores com a loja.');
-          return;
-        }
-        selectList();
-        setStatus('Não deu para copiar sozinho. O texto da lista ficou selecionado: copie ou anote.');
+        setStatus(ok
+          ? 'Lista copiada. Confirme sabores e valores com a loja.'
+          : 'Não deu para copiar sozinho. Confira a lista e anote os sabores.');
       };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
@@ -261,6 +277,60 @@
       setStatus('Lista limpa.');
     });
   }
+
+  /* gaveta flutuante: abrir/fechar, Esc, foco preso no painel e rolagem travada */
+  (function () {
+    if (!drawerEl || !fabBtn) return;
+    var panel = drawerEl.querySelector('.drawer__panel');
+    if (!panel) return;
+    var focusables = function () {
+      return toArray(panel.querySelectorAll('button:not([disabled]), a[href]'))
+        .filter(function (el) { return !el.hidden && el.getClientRects().length > 0; });
+    };
+    var openDrawer = function () {
+      drawerEl.hidden = false;
+      html.classList.add('is-locked');
+      fabBtn.setAttribute('aria-expanded', 'true');
+      setStatus('');
+      var close = panel.querySelector('.drawer__close');
+      (close || panel).focus();
+    };
+    var closeDrawer = function () {
+      if (drawerEl.hidden) return;
+      drawerEl.hidden = true;
+      html.classList.remove('is-locked');
+      fabBtn.setAttribute('aria-expanded', 'false');
+      fabBtn.focus();
+    };
+    fabBtn.setAttribute('aria-expanded', 'false');
+    fabBtn.addEventListener('click', openDrawer);
+    drawerEl.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('[data-drawer-close]')) closeDrawer();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (drawerEl.hidden) return;
+      if (ev.key === 'Escape' || ev.key === 'Esc') {
+        ev.preventDefault();
+        closeDrawer();
+        return;
+      }
+      if (ev.key === 'Tab') {
+        var f = focusables();
+        if (!f.length) { ev.preventDefault(); panel.focus(); return; }
+        var first = f[0];
+        var last = f[f.length - 1];
+        var active = document.activeElement;
+        if (ev.shiftKey && (active === first || active === panel)) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && active === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  })();
 
   sync(true);
 
