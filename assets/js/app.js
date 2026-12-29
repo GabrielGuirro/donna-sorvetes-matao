@@ -163,14 +163,14 @@
       return (now.minutes >= s.open && now.minutes < s.close) ||
         (now.minutes + WEEK_MIN >= s.open && now.minutes + WEEK_MIN < s.close);
     });
-    if (cur) return { state: 'open', text: 'Aberto agora · fecha às ' + timeFrom(cur.close) };
+    if (cur) return { state: 'open', text: 'Aberto · fecha às ' + timeFrom(cur.close) };
     var future = [];
     spans.forEach(function (s) { future.push(s.open, s.open + WEEK_MIN); });
     future = future.filter(function (o) { return o > now.minutes; }).sort(function (a, b) { return a - b; });
     if (!future.length) return null;
     var next = future[0];
     var day = Math.floor((next % WEEK_MIN) / DAY_MIN);
-    return { state: 'closed', text: 'Fechado agora · abre ' + SHORT_DAY[day] + ' às ' + timeFrom(next) };
+    return { state: 'closed', text: 'Fechado · abre ' + SHORT_DAY[day] + ' às ' + timeFrom(next) };
   };
   toArray(document.querySelectorAll('[data-hours]')).forEach(function (root) {
     var periods = [];

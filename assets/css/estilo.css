@@ -609,7 +609,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* ==========================================================================
-   5. LOJA: endereço, horário do Google, mapa e avaliações
+   5. LOJA: cartões de contato, horário, mapa e avaliações do Google
    ========================================================================== */
 .loja {
   padding: clamp(48px, 6vw, 84px) 0 clamp(44px, 5vw, 72px);
@@ -620,64 +620,109 @@ ul, ol { padding: 0; list-style: none; }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   column-gap: clamp(24px, 4vw, 56px);
-  row-gap: 24px;
+  row-gap: 26px;
   align-items: stretch;
 }
-.loja__copy { min-width: 0; }
-.loja__addr {
-  margin-top: 14px;
-  font: 600 var(--fs-lg)/1.4 var(--sans);
-  color: var(--ink);
-}
-
-/* horário de funcionamento (Google) */
-.hours {
-  margin-top: 22px;
-  padding: 20px 22px 18px;
-  background: var(--surface);
-  border-radius: var(--radius);
-}
-.hours__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
-}
-.hours__title {
-  font: 600 var(--fs-md)/1.3 var(--sans);
-  color: var(--ink);
-}
-.hours__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 var(--fs-sm)/1.3 var(--sans);
+.loja__info { min-width: 0; }
+.loja__lead {
+  margin-top: 12px;
+  max-width: 44ch;
+  font-size: var(--fs-md);
+  line-height: 1.5;
   color: var(--soft);
 }
-.hours__status::before {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: currentColor;
+
+/* cartões de contato: WhatsApp, Telefone, Endereço, Horário */
+.ccards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
 }
-.hours__status[data-state="open"] { color: var(--berry); }
-.hours__status[data-state="closed"] { color: var(--soft); }
-.hours__week {
-  display: none;
-  margin-top: 6px;
-  font: 500 var(--fs-md)/1.4 var(--sans);
+.ccard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  background: var(--surface);
+  border-radius: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+a.ccard:hover { background: #FFF8F3; }
+.ccard__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--berry);
+}
+.ccard--wa .ccard__icon { background: var(--berry); color: var(--on-berry); }
+.ccard__text {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.ccard__label {
+  font: 500 var(--fs-xs)/1.3 var(--sans);
+  color: var(--soft);
+}
+.ccard__value {
+  font: 600 var(--fs-md)/1.35 var(--sans);
   color: var(--ink);
 }
-.hours__list { margin-top: 10px; }
+.ccard__link {
+  align-self: flex-start;
+  margin-top: 3px;
+  font: 600 var(--fs-sm)/1.3 var(--sans);
+  color: var(--berry);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ccard__go {
+  flex: none;
+  color: var(--ink);
+  transition: transform .2s var(--ease), color .2s ease;
+}
+a.ccard:hover .ccard__go { transform: translate(2px, -2px); color: var(--berry); }
+
+/* cartão do horário: <details> com a semana */
+.ccard--hours { display: block; padding: 0; }
+.ccard__summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 20px;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.ccard__summary::-webkit-details-marker { display: none; }
+.ccard__summary:hover { background: #FFF8F3; }
+.ccard__summary:focus-visible { outline-offset: -3px; }
+.ccard__chev {
+  flex: none;
+  color: var(--soft);
+  transition: transform .2s var(--ease);
+}
+.ccard--hours[open] .ccard__chev { transform: rotate(90deg); }
+.ccard__status[data-state="open"] { color: var(--berry); }
+.ccard__body { padding: 0 18px 16px; }
+.hours__list { margin-top: 2px; }
 .hours__row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 5px 0;
+  padding: 6px 0;
   font: 400 var(--fs-sm)/1.4 var(--sans);
   color: var(--soft);
 }
@@ -694,41 +739,36 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--berry);
 }
 .hours__note {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: var(--fs-xs);
   line-height: 1.45;
   color: var(--soft);
 }
 
-.loja__facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 28px;
-  margin-top: 20px;
-}
-.loja__facts dt {
+/* redes sociais */
+.loja__social { margin-top: 26px; }
+.loja__social-title {
   font: 600 var(--fs-xs)/1.3 var(--sans);
-  color: var(--berry);
+  color: var(--soft);
 }
-.loja__facts dd {
-  margin-top: 2px;
-  font: 500 var(--fs-md)/1.4 var(--sans);
-  color: var(--ink);
-}
-.loja__facts a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  transition: color .2s ease;
-}
-.loja__facts a:hover { color: var(--berry); }
-.loja__acts {
+.loja__social-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
+  gap: 8px 26px;
+  margin-top: 8px;
 }
+.loja__social-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font: 600 var(--fs-md)/1.2 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.loja__social-list a:hover { color: var(--berry); text-decoration: underline; text-underline-offset: 3px; }
+.loja__social-list svg { flex: none; }
 
 /* mapa (Google Maps embed, sem chave) */
 .loja__mapcol {
@@ -1164,14 +1204,14 @@ ul, ol { padding: 0; list-style: none; }
   .combos .shelf { columns: 2; column-gap: 16px; }
   .combos .shelf li { break-inside: avoid; }
 
-  .loja__facts { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
-  .loja__acts { flex-direction: column; align-items: stretch; }
-  .loja__acts .btn { width: 100%; }
+  .loja__lead { margin-top: 10px; }
+  .ccards { gap: 8px; margin-top: 16px; }
+  .ccard,
+  .ccard__summary { gap: 12px; padding: 13px 14px; }
+  .ccard__icon { width: 40px; height: 40px; border-radius: 13px; }
+  .ccard__body { padding: 0 14px 14px; }
+  .loja__social { margin-top: 18px; }
   .map { aspect-ratio: 16 / 10; }
-  .hours { margin-top: 16px; padding: 16px 16px 14px; }
-  .hours__list { display: none; }
-  .hours__week { display: block; }
-  .hours__note { margin-top: 8px; }
   .reviews { margin-top: 32px; }
   .reviews__head { margin-bottom: 12px; }
   .reviews__grid { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
