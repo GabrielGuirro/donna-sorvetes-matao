@@ -26,6 +26,7 @@
   var totalEl = document.querySelector('[data-total]');
   var EMPTY_COUNT = 'Nenhum sabor escolhido ainda.';
   var MAX_QTY = 99;
+  var STORE_KEY = 'donna-lista-v1';
 
   var labelOf = function (btn) {
     return (btn.getAttribute('data-rotulo') || btn.getAttribute('data-add-sabor') || '').trim();
@@ -80,6 +81,28 @@
   };
   var setStatus = function (msg) {
     if (statusEl) statusEl.textContent = msg;
+  };
+  /* a lista fica guardada no navegador (localStorage) para sobreviver ao recarregar a página */
+  var readStore = function () {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      return data && data.v === 1 && data.qty && typeof data.qty === 'object' ? data.qty : null;
+    } catch (err) {
+      return null;
+    }
+  };
+  var writeStore = function (items) {
+    try {
+      if (!items.length) {
+        window.localStorage.removeItem(STORE_KEY);
+        return;
+      }
+      var qtyMap = {};
+      items.forEach(function (e) { qtyMap[e.key] = e.qty; });
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, qty: qtyMap }));
+    } catch (err) { /* sem armazenamento: a lista vale só para esta visita */ }
   };
 
   /* cada cartão: o botão "+ Minha lista" dá lugar a um seletor − 1 + quando o sabor entra na lista */
@@ -142,6 +165,7 @@
     var n = items.length;
     var units = totalUnits(items);
     var total = totalCents(items);
+    writeStore(items);
     if (countEl) {
       countEl.textContent = n === 0
         ? EMPTY_COUNT
@@ -373,6 +397,17 @@
           first.focus();
         }
       }
+    });
+  })();
+
+  /* recupera a lista guardada no navegador (ignora chaves desconhecidas e quantidades inválidas) */
+  (function restoreList() {
+    var saved = readStore();
+    if (!saved) return;
+    Object.keys(saved).forEach(function (key) {
+      var n = parseInt(saved[key], 10);
+      var e = byKey[key];
+      if (e && isFinite(n) && n >= 1) setQty(e, n);
     });
   })();
 
