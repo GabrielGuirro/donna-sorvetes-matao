@@ -542,13 +542,6 @@ ul, ol { padding: 0; list-style: none; }
   font-weight: 700;
   color: var(--berry);
 }
-.combos__note {
-  margin-top: 18px;
-  max-width: 72ch;
-  font-size: var(--fs-xs);
-  line-height: 1.5;
-  color: var(--soft);
-}
 
 /* ==========================================================================
    4. SUA LISTA (coisa viva)
