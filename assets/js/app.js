@@ -279,13 +279,13 @@
       var reviewsListEl = reviewsRoot.querySelector('[data-reviews-list]');
       if (reviewsListEl) {
         reviewsListEl.textContent = '';
-        googleReviews.forEach(function (r) {
+        googleReviews.forEach(function (r, index) {
           var li = document.createElement('li');
           li.className = 'review';
           var head = document.createElement('div');
           head.className = 'review__head';
           var avatar = document.createElement('span');
-          avatar.className = 'review__avatar';
+          avatar.className = 'review__avatar review__avatar--' + (index % 4);
           avatar.setAttribute('aria-hidden', 'true');
           avatar.textContent = String(r.authorName || '?').trim().charAt(0);
           var who = document.createElement('div');
@@ -300,8 +300,12 @@
             time.textContent = r.relativeTime;
             who.appendChild(time);
           }
+          var gmark = document.createElement('span');
+          gmark.className = 'review__g';
+          gmark.setAttribute('aria-hidden', 'true');
           head.appendChild(avatar);
           head.appendChild(who);
+          head.appendChild(gmark);
           li.appendChild(head);
           li.appendChild(makeStars(Number(r.rating), r.rating + ' de 5 estrelas'));
           var text = document.createElement('p');
@@ -324,6 +328,31 @@
           }
           reviewsListEl.appendChild(li);
         });
+
+        /* carrossel: setas rolam o trilho (scroll-snap); no celular, arrasta com o dedo */
+        var trackEl = reviewsRoot.querySelector('[data-reviews-track]');
+        var prevBtn = reviewsRoot.querySelector('[data-reviews-prev]');
+        var nextBtn = reviewsRoot.querySelector('[data-reviews-next]');
+        if (trackEl && prevBtn && nextBtn) {
+          var navStep = function () {
+            var card = trackEl.querySelector('.review');
+            return (card ? card.getBoundingClientRect().width : 300) + 16;
+          };
+          var syncNav = function () {
+            var max = trackEl.scrollWidth - trackEl.clientWidth;
+            prevBtn.disabled = trackEl.scrollLeft <= 2;
+            nextBtn.disabled = max <= 2 || trackEl.scrollLeft >= max - 2;
+          };
+          prevBtn.addEventListener('click', function () {
+            trackEl.scrollBy({ left: -navStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
+          });
+          nextBtn.addEventListener('click', function () {
+            trackEl.scrollBy({ left: navStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
+          });
+          trackEl.addEventListener('scroll', syncNav, { passive: true });
+          window.addEventListener('resize', syncNav);
+          syncNav();
+        }
       }
       reviewsRoot.hidden = false;
     }

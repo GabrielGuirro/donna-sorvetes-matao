@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/gambarino-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/estilo.css?v=20261227d">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=20261228a">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -749,7 +749,15 @@
           </header>
           <div class="reviews__grid">
             <div class="reviews__summary" data-reviews-summary></div>
-            <ul class="reviews__list" data-reviews-list role="list"></ul>
+            <div class="reviews__carousel">
+              <button class="reviews__nav reviews__nav--prev" type="button" aria-label="Ver avaliações anteriores" data-reviews-prev>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <ul class="reviews__track" data-reviews-track data-reviews-list role="list" tabindex="0" aria-label="Avaliações de clientes no Google"></ul>
+              <button class="reviews__nav reviews__nav--next" type="button" aria-label="Ver próximas avaliações" data-reviews-next>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
           </div>
         </div>
         <noscript>
@@ -805,7 +813,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/google-data.js?v=20261227d" defer></script>
-  <script src="assets/js/app.js?v=20261227d" defer></script>
+  <script src="assets/js/google-data.js?v=20261228a" defer></script>
+  <script src="assets/js/app.js?v=20261228a" defer></script>
 </body>
 </html>
