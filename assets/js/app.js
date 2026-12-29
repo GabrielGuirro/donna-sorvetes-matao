@@ -22,6 +22,8 @@
   var badgeNum = document.querySelector('[data-list-badge-num]');
   var fabBtn = document.querySelector('[data-list-open]');
   var drawerEl = document.querySelector('[data-drawer]');
+  var totalRowEl = document.querySelector('[data-totalrow]');
+  var totalEl = document.querySelector('[data-total]');
   var EMPTY_COUNT = 'Nenhum sabor escolhido ainda.';
   var MAX_QTY = 99;
 
@@ -30,6 +32,18 @@
   };
   var stepUnit = function (n) {
     return n + (n === 1 ? ' ituzinho' : ' ituzinhos');
+  };
+  var brl = function (cents) {
+    var reais = Math.floor(cents / 100);
+    var cent = cents % 100;
+    var s = String(reais);
+    if (s.length > 3) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return 'R$ ' + s + ',' + (cent < 10 ? '0' : '') + cent;
+  };
+  var priceCentsFrom = function (text) {
+    var m = String(text || '').replace(/\s/g, '').match(/R\$([\d.]+),(\d{2})/);
+    if (!m) return 0;
+    return parseInt(m[1].replace(/\./g, ''), 10) * 100 + parseInt(m[2], 10);
   };
 
   var entries = [];
@@ -60,6 +74,10 @@
   var totalUnits = function (items) {
     return items.reduce(function (sum, e) { return sum + e.qty; }, 0);
   };
+  /* o valor de cada sabor vem do selo de preço do próprio cartão (ex.: "R$ 2,75") */
+  var totalCents = function (items) {
+    return items.reduce(function (sum, e) { return sum + e.price * e.qty; }, 0);
+  };
   var setStatus = function (msg) {
     if (statusEl) statusEl.textContent = msg;
   };
@@ -71,6 +89,8 @@
     var card = btn.closest ? btn.closest('.card') : null;
     var img = card ? card.querySelector('.card__img') : null;
     var thumb = img ? (img.getAttribute('src') || '') : '';
+    var priceEl = card ? card.querySelector('.card__price') : null;
+    var price = priceEl ? priceCentsFrom(priceEl.textContent) : 0;
     var stepper = document.createElement('div');
     stepper.className = 'chip-qty';
     stepper.hidden = true;
@@ -95,7 +115,7 @@
     stepper.appendChild(plus);
     btn.parentNode.insertBefore(stepper, btn.nextSibling);
 
-    var entry = { key: key, label: label, thumb: thumb, qty: 0, btn: btn, stepper: stepper, minus: minus, num: num, plus: plus };
+    var entry = { key: key, label: label, thumb: thumb, price: price, qty: 0, btn: btn, stepper: stepper, minus: minus, num: num, plus: plus };
     entries.push(entry);
     byKey[key] = entry;
 
@@ -121,12 +141,15 @@
     var items = pickedItems();
     var n = items.length;
     var units = totalUnits(items);
+    var total = totalCents(items);
     if (countEl) {
       countEl.textContent = n === 0
         ? EMPTY_COUNT
         : (n === 1 ? '1 sabor escolhido' : n + ' sabores escolhidos') +
           (units > n ? ' · ' + stepUnit(units) + ' no total.' : '.');
     }
+    if (totalRowEl) totalRowEl.hidden = n === 0;
+    if (totalEl) totalEl.textContent = brl(total);
     if (badgeEl && badgeNum) {
       badgeNum.textContent = String(units);
       badgeEl.hidden = units === 0;
@@ -151,17 +174,28 @@
         main.className = 'ditem__main';
         var top = document.createElement('div');
         top.className = 'ditem__top';
+        var names = document.createElement('div');
+        names.className = 'ditem__names';
         var name = document.createElement('p');
         name.className = 'ditem__name';
         name.textContent = e.label;
+        names.appendChild(name);
+        if (e.price > 0) {
+          var unit = document.createElement('p');
+          unit.className = 'ditem__unit';
+          unit.textContent = brl(e.price) + ' cada';
+          names.appendChild(unit);
+        }
         var remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'ditem__remove';
         remove.setAttribute('data-list-remove', '');
         remove.setAttribute('aria-label', 'Remover ' + e.label + ' da lista');
         remove.textContent = '×';
-        top.appendChild(name);
+        top.appendChild(names);
         top.appendChild(remove);
+        var bottom = document.createElement('div');
+        bottom.className = 'ditem__bottom';
         var qtyBox = document.createElement('span');
         qtyBox.className = 'qty';
         qtyBox.setAttribute('role', 'group');
@@ -187,8 +221,16 @@
         qtyBox.appendChild(minus);
         qtyBox.appendChild(num);
         qtyBox.appendChild(plus);
+        bottom.appendChild(qtyBox);
+        if (e.price > 0) {
+          var subtotal = document.createElement('span');
+          subtotal.className = 'ditem__subtotal';
+          subtotal.setAttribute('data-subtotal', '');
+          subtotal.textContent = brl(e.price * e.qty);
+          bottom.appendChild(subtotal);
+        }
         main.appendChild(top);
-        main.appendChild(qtyBox);
+        main.appendChild(bottom);
         li.appendChild(thumb);
         li.appendChild(main);
         listEl.appendChild(li);
@@ -255,8 +297,10 @@
       var items = pickedItems();
       if (!items.length) return;
       var units = totalUnits(items);
+      var total = totalCents(items);
       var text = 'Minha lista de Ituzinhos na Donna (' + stepUnit(units) + '): ' +
-        items.map(function (e) { return e.qty + 'x ' + e.label; }).join(', ') + '.';
+        items.map(function (e) { return e.qty + 'x ' + e.label; }).join(', ') +
+        (total > 0 ? '. Total: ' + brl(total) + '.' : '.');
       var done = function (ok) {
         setStatus(ok
           ? 'Lista copiada. Confirme sabores e valores com a loja.'
